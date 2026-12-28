@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#fffbf3">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="Rajan Sigdel">
+<meta name="author" content="R. Sigdel">
 <meta property="og:title" content="Radha Smaran · राधा स्मरण">
 <meta property="og:url" content="https://rink088.github.io/radha-smaran/">
 <meta property="og:image" content="https://rink088.github.io/radha-smaran/Radha-Smaran-Share.png">
@@ -45,6 +45,28 @@
 <button class="today" hidden>Back to today</button>
 <button class="write" data-open="journal">Reflect in my journal &nbsp; →</button>
 </section>
+<section id="clock" aria-label="Vrindavan clock">
+<div class="grove">
+<svg class="dial" aria-hidden="true" viewBox="-100 -100 200 200">
+<circle r="98" fill="#fffbef" stroke="#ae7736" stroke-width="2"/>
+<circle r="94" fill="none" stroke="#d3aa67"/>
+<g id="ticks" stroke="#ae7736"></g>
+<g id="numerals" fill="#583929" text-anchor="middle" font-size="15"></g>
+<use href="#lotus" x="-12" y="-45" width="24" height="20"/>
+<g stroke-linecap="round">
+<path id="hour" d="M0 6V-44" stroke="#64383b" stroke-width="5"/>
+<path id="minute" d="M0 9V-64" stroke="#984953" stroke-width="3"/>
+<path id="second" d="M0 14V-81" stroke="#c18a38" stroke-width="1.4"/>
+</g><circle r="5" fill="#a97930" stroke="#fff5de"/>
+</svg>
+</div>
+<div class="clockInfo">
+<div class="label" id="zone">Vrindavan · IST</div>
+<time id="digital"></time>
+<div id="calendar"></div>
+<button class="write" id="zoneSwitch">Show my local time</button>
+</div>
+</section>
 <section id="guruji">
 <div class="label">A life of devotion</div>
 <h2>Shri Premanand Ji Maharaj</h2>
@@ -65,7 +87,7 @@
 <small>Read more at <a href="https://radhakelikunj.com/about/about-maharaj-ji/">Radha Keli Kunj</a> and <a href="https://bhajanmarg.com/en/spiritual-journey-of-premanand-ji-maharaj-quest-to-varanasi/">Bhajan Marg</a></small>
 </div></div></section>
 </main>
-<footer><a class="brand" href="#home"><svg><use href="#lotus"/></svg><div>Radha Smaran<small lang="ne">राधा स्मरण</small></div></a><div>Developed by <strong>Rajan Sigdel</strong></div><a href="#home">Back to top ↑</a></footer>
+<footer><a class="brand" href="#home"><svg><use href="#lotus"/></svg><div>Radha Smaran<small lang="ne">राधा स्मरण</small></div></a><div class="blessing"><b lang="hi">राधे राधे</b> 🙏 <i>R. Sigdel</i></div><a href="#home">Back to top ↑</a></footer>
 <dialog id="sharing" aria-labelledby="shareHeading">
 <button class="close" aria-label="Close">×</button>
 <h2 id="shareHeading">Share Radha Smaran</h2>

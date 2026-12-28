@@ -177,3 +177,18 @@ summary{cursor:pointer;padding:6px}
 #caption{min-height:76px;font:14px/1.5 Arial;padding:8px;margin-bottom:8px}
 #copyCaption{font-size:13px;padding:10px}
 #socialUpload a{display:inline-block;margin:8px 4px}
+#clock{text-align:center;background:#fff4df;padding-bottom:36px}
+.grove{aspect-ratio:3;background:linear-gradient(transparent 93%,#fff4df),url(birds.png) center/cover;display:grid;place-items:center}
+.grove .dial{width:23%;height:auto;filter:drop-shadow(0 6px 9px #835b2c35)}
+.clockInfo{padding-top:17px}
+#digital{display:block;margin:12px 0 4px;color:var(--rose);font:clamp(30px,3.3vw,52px) Georgia;font-variant-numeric:tabular-nums}
+#calendar{font-size:18px}
+#zoneSwitch{margin-top:18px;font:14px Arial}
+.blessing{font:21px Georgia;color:var(--rose)}
+.blessing b{font-weight:400}
+.blessing i{margin-left:6px}
+@media(max-width:680px){
+.grove{aspect-ratio:2.45}
+.grove .dial{width:35%}
+#numerals{font-size:18px}
+}

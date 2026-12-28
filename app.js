@@ -253,3 +253,45 @@ async function copyShareText(button,text){
 }
 $('#copyLink').onclick=()=>copyShareText($('#copyLink'),publicLink);
 $('#copyCaption').onclick=()=>copyShareText($('#copyCaption'),caption);
+
+function dialMark(group,tag,attributes){
+  const mark=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attributes)) mark.setAttribute(key,value);
+  $(group).append(mark);
+  return mark;
+}
+for(let i=0;i<60;i++){
+  const major=i%5===0;
+  dialMark('#ticks','path',{d:major?'M0 -91V-83':'M0 -91V-88',transform:'rotate('+i*6+')','stroke-width':major?2:0.8});
+  if(major){
+    const angle=i*Math.PI/30;
+    dialMark('#numerals','text',{x:71*Math.sin(angle),y:5-71*Math.cos(angle)}).textContent=i/5||12;
+  }
+}
+let localClock=read('localClock',false);
+let clockTime,clockDate;
+function configureClock(){
+  const timeZone=localClock?undefined:'Asia/Kolkata';
+  clockTime=new Intl.DateTimeFormat('en-GB',{timeZone,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  clockDate=new Intl.DateTimeFormat('en-GB',{timeZone,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('#zone').textContent=localClock?'My local time':'Vrindavan · IST';
+  $('#zoneSwitch').textContent=localClock?'Show Vrindavan time':'Show my local time';
+  updateClock();
+}
+function updateClock(){
+  const now=new Date();
+  const [h,m,s]=clockTime.format(now).split(':').map(Number);
+  const angles={hour:h*30+m/2+s/120,minute:m*6+s/10,second:s*6};
+  for(const [id,angle] of Object.entries(angles)) $('#'+id).setAttribute('transform','rotate('+angle+')');
+  $('#digital').dateTime=now.toISOString();
+  $('#digital').textContent=(h%12||12)+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+(h<12?' AM':' PM');
+  $('#calendar').textContent=clockDate.format(now);
+}
+$('#zoneSwitch').onclick=()=>{
+  localClock=!localClock;
+  save('localClock',localClock);
+  configureClock();
+};
+configureClock();
+setInterval(updateClock,1000);
+document.addEventListener('visibilitychange',updateClock);
