@@ -192,3 +192,9 @@ summary{cursor:pointer;padding:6px}
 .grove .dial{width:35%}
 #numerals{font-size:18px}
 }
+.mix{gap:10px}
+.mix .sound{gap:6px;padding:9px 12px;white-space:nowrap}
+.mix .sound[aria-pressed=true]{background:var(--rose);color:white;border-color:var(--rose)}
+@media(min-width:851px) and (max-width:1140px){.mix .sound span{display:none}}
+@media(max-width:850px){.mix .sound span{display:inline}.volume{margin-right:auto}.volume input{width:26vw}}
+@media(max-width:420px){.mix{gap:5px}.mix .sound{padding:9px 7px;gap:4px}.volume{gap:4px}.volume input{width:21vw}}

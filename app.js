@@ -95,7 +95,7 @@ $('form').onsubmit=event=>{
   render();
 };
 let audio;
-$('.sound').onclick=async()=>{
+$('.river').onclick=async()=>{
   if(!audio){
     audio=new AudioContext();
     const buffer=audio.createBuffer(2,audio.sampleRate*12,audio.sampleRate);
@@ -113,10 +113,10 @@ $('.sound').onclick=async()=>{
     stream.connect(audio.destination);
     stream.start();
   }
-  const playing=$('.sound').getAttribute('aria-pressed')==='true';
+  const playing=$('.river').getAttribute('aria-pressed')==='true';
   if(playing) await audio.suspend(); else await audio.resume();
-  $('.sound').setAttribute('aria-pressed',String(!playing));
-  $('.sound span').textContent=playing?'River sounds':'Pause sounds';
+  $('.river').setAttribute('aria-pressed',String(!playing));
+  $('.river').title=playing?'Play river sounds':'Pause river sounds';
 };
 
 const flute = $('audio');
@@ -295,3 +295,37 @@ $('#zoneSwitch').onclick=()=>{
 configureClock();
 setInterval(updateClock,1000);
 document.addEventListener('visibilitychange',updateClock);
+
+// A separate audio layer follows the dhun transport without restarting the music.
+const birdButton = $('#birds');
+const birds = new Audio('vrindavan-birds.mp3');
+birds.loop = true;
+let birdsEnabled = read('birds',true);
+function syncBirds(){
+  birdButton.setAttribute('aria-pressed',String(birdsEnabled));
+  birdButton.title = birdsEnabled ? 'Turn bird sounds off' : 'Turn bird sounds on';
+  birds.volume = volume.valueAsNumber / 100;
+  birds.muted = !birds.volume || volume.valueAsNumber === 0;
+  if(!birdsEnabled || flute.paused){
+    birds.pause();
+    return;
+  }
+  if(birds.paused) birds.play().catch(error=>{
+    if(error.name==='NotAllowedError'){
+      document.addEventListener('click',syncBirds,{once:true});
+    }else if(error.name!=='AbortError'){
+      birdButton.title='Bird sounds unavailable. Tap to retry.';
+      birdButton.setAttribute('aria-pressed','false');
+      birdsEnabled=false;
+    }
+  });
+}
+birdButton.onclick=()=>{
+  birdsEnabled=!birdsEnabled;
+  save('birds',birdsEnabled);
+  syncBirds();
+};
+volume.addEventListener('input',syncBirds);
+flute.addEventListener('playing',syncBirds);
+flute.addEventListener('pause',syncBirds);
+syncBirds();
