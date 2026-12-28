@@ -121,8 +121,8 @@ $('.sound').onclick=async()=>{
 
 const flute = $('audio');
 const track = $('#track');
-track.value = read('track','chant-soft.mp3');
-if(read('track','') === 'chant.mp3') track.value = 'chant-soft.mp3';
+track.value = read('track','dawn.mp3');
+
 if(!track.value) track.selectedIndex = 0;
 flute.src = track.value;
 track.onchange = () => {
