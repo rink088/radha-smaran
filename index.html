@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="description" content="A quiet place for Radha Krishna devotion with daily Hindi and English reflections, dhuns, mantra counting and a personal journal.">
+<meta name="theme-color" content="#fffbf3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radha Smaran · My journey to Radha Krishna</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="wisdom.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lotus" viewBox="0 0 48 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 34Q10 21 24 3Q38 21 24 34ZM24 34Q6 32 8 10Q15 12 18 18M24 34Q42 32 40 10Q33 12 30 18M8 21L1 19Q6 39 24 34Q42 39 47 19L40 21"/></g></symbol></svg>
+<header>
+<a class="brand" href="#home"><svg><use href="#lotus"/></svg>Radha Smaran</a>
+<nav id="navigation"><a href="#home">Home</a><a href="#wisdom">Daily Wisdom</a><a href="#guruji">Guruji</a><button data-open="japa">Japa</button><a href="#music">Dhuns</a></nav><button class="journal" data-open="journal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>My Journal</button><button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" title="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button>
+</header>
+<main>
+<section class="hero">
+<img src="vrindavan.png" alt="Radha resting beside Krishna as he plays his flute by the river in Vrindavan">
+<div class="intro">
+<div class="label" lang="hi">श्री राधे</div>
+<h1>My journey to<br><em>Radha Krishna</em></h1>
+<p>A quiet space for devotion, remembrance,<br>and the practice of divine love.</p>
+<div class="actions"><button class="primary" data-open="japa"><svg><use href="#lotus"/></svg>Begin Japa</button><a href="#wisdom">Daily Wisdom <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4V20M5 13L12 20L19 13"/></svg></a></div>
+</div>
+</section>
+<section id="music" aria-label="Devotional music"><audio loop autoplay preload="auto"></audio><div class="record"><div class="cover"></div><div><small>DEVOTIONAL DHUNS</small>
+<select id="track" aria-label="Choose a dhun"><option value="flute.mp3">Krishna flute</option><option value="chant-soft.mp3">Radha Naam Dhun</option><option value="radha.mp3">Radha · Sitar</option><option value="evening.mp3">Vrindavan Dhun</option></select></div></div><div class="transport"><button id="prev" aria-label="Previous dhun" title="Previous dhun"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5V19M19 5L8 12L19 19Z"/></svg></button><button class="flute" aria-label="Play Krishna flute"><span aria-hidden="true">▶</span></button><button id="next" aria-label="Next dhun" title="Next dhun"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5V19M5 5L16 12L5 19Z"/></svg></button></div><div class="mix">
+<label class="volume" title="Music volume"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg><input type="range" min="0" max="100" value="35" aria-label="Music volume"></label>
+<button class="sound" aria-label="River sounds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg><span>River sounds</span></button>
+</div></section>
+<section id="wisdom">
+<div class="label">Daily Wisdom</div>
+<div class="verse"><button aria-label="Previous teaching">‹</button><div class="teaching" aria-live="polite" aria-atomic="true">
+<div class="wisdom-kind"></div><blockquote><span lang="hi"></span><span lang="en"></span></blockquote>
+<a class="attribution" href="#guruji">Shri Premanand Ji Maharaj</a> · <a class="source">Bhajan Marg ↗</a>
+</div><button aria-label="Next teaching">›</button></div>
+<button class="today" hidden>Back to today</button>
+<button class="write" data-open="journal">Reflect in my journal &nbsp; →</button>
+</section>
+<section id="guruji">
+<div class="label">A life of devotion</div>
+<h2>Shri Premanand Ji Maharaj</h2>
+<div class="journey">
+<figure>
+<img loading="lazy" src="guruji.jpg" alt="Shri Hit Gaurangi Sharan Ji Maharaj on the left and Shri Premanand Ji Maharaj on the right in Vrindavan">
+<figcaption>Guruji (right) with his teacher, Shri Hit Gaurangi Sharan Ji Maharaj, in Vrindavan. <a href="https://commons.wikimedia.org/wiki/File:Shri_Hit_Gaurangi_Sharan_Ji_Maharaj_%28left%29_Premanad_ji_Maharaj%28right%29_Vrindavan_007.jpg">Wikimedia Commons · CC0</a></figcaption>
+</figure>
+<div class="story">
+<h3>A childhood in Akhri</h3>
+<p>Guruji grew up in a family devoted to prayer in Akhri, near Kanpur. As a boy, he wondered what gave human life its purpose. At thirteen, he left home to seek an answer.</p>
+<h3>Along the Ganga</h3>
+<p>He lived simply on the riverbanks between Haridwar and Varanasi. He bathed in the Ganga three times a day, even through winter, and accepted whatever food came his way.</p>
+<h3>The call of Vrindavan</h3>
+<p>A saint invited him to a <em>Raas Lila</em>, a dramatic telling of Krishna’s divine play. He returned for a month of performances. The longing they awakened drew him to Vrindavan.</p>
+<h3>Devotion to Radha Krishna</h3>
+<p>In Vrindavan, a visit to the Shri Radha Vallabh temple opened a new chapter. Under Shri Hit Gaurangi Sharan Ji Maharaj, he learned to worship Radha and Krishna through loving service as a companion of Shri Radha.</p>
+<small>Read more at <a href="https://radhakelikunj.com/about/about-maharaj-ji/">Radha Keli Kunj</a> and <a href="https://bhajanmarg.com/en/spiritual-journey-of-premanand-ji-maharaj-quest-to-varanasi/">Bhajan Marg</a></small>
+</div></div></section>
+</main>
+<footer><a class="brand" href="#home"><svg><use href="#lotus"/></svg>Radha Smaran</a><span lang="hi">राधे राधे</span><a href="#home">Back to top ↑</a></footer>
+<dialog id="japa" aria-label="Japa counter"><button class="close" aria-label="Close">×</button>
+<svg><use href="#lotus"/></svg><h2 lang="hi">राधा कृष्ण</h2>
+<select id="mantra" aria-label="Japa mantra"><option value="count">Radha Krishna</option><option value="radhaCount">Radha Naam Dhun</option></select>
+<p><span id="chant">Radha Krishna</span><br>Tap once for each repetition.</p>
+<button id="count" aria-live="polite"></button><p id="round"></p><button class="write" id="reset">Reset count</button></dialog>
+<dialog id="journal" aria-label="My Journal"><button class="close" aria-label="Close">×</button>
+<h2>My Journal</h2><p>Where did you feel their presence today?</p>
+<form><textarea required aria-label="Your reflection" placeholder="Dear Radha Krishna…"></textarea>
+<button class="primary">Save reflection</button></form>
+<p id="status" role="status">Entries stay in this browser.</p><div id="entries"></div></dialog>
+</body></html>

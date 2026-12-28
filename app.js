@@ -1,0 +1,208 @@
+const $ = selector => document.querySelector(selector);
+let index, lastDay, midnightTimer;
+function showThought(step){
+  index = (index + step + thoughts.length) % thoughts.length;
+  const [source,hindi,english,quoted] = thoughts[index];
+  $('.wisdom-kind').textContent = quoted ? 'वचन · Quotation' : 'भावार्थ · Reflection';
+  $('.attribution').textContent = quoted ? 'Shri Premanand Ji Maharaj' : 'Inspired by Shri Premanand Ji Maharaj';
+  $('.source').textContent = quoted ? 'Source ↗' : 'Related teaching ↗';
+  $('.today').hidden = index === lastDay % thoughts.length;
+  $('.teaching [lang="hi"]').textContent = quoted ? '“' + hindi + '”' : hindi;
+  $('.teaching [lang="en"]').textContent = english;
+  $('.source').href = 'https://bhajanmarg.com/' + (quoted ? source : readings[source]);
+}
+function refreshWisdom(){
+  const now = new Date();
+  const year = now.getFullYear(), month = now.getMonth(), date = now.getDate();
+  // Count calendar days independently of daylight saving changes.
+  const day = Date.UTC(year,month,date) / 86400000;
+  if(day !== lastDay){
+    lastDay = day;
+    index = day % thoughts.length;
+    showThought(0);
+  }
+  clearTimeout(midnightTimer);
+  midnightTimer = setTimeout(refreshWisdom,new Date(year,month,date+1) - now + 50);
+}
+$('.today').onclick = () => {
+  index = lastDay % thoughts.length;
+  showThought(0);
+};
+refreshWisdom();
+document.addEventListener('visibilitychange',refreshWisdom);
+window.addEventListener('pageshow',refreshWisdom);
+document.querySelectorAll('.verse button').forEach((button,i)=>button.onclick=()=>showThought(i?1:-1));
+document.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>$('#'+button.dataset.open).showModal());
+document.querySelectorAll('.close').forEach(button=>button.onclick=()=>button.closest('dialog').close());
+
+function read(key,fallback){
+  try{return JSON.parse(localStorage.getItem('prema.'+key)) ?? fallback}
+  catch{return fallback}
+}
+function save(key,value){
+  try{localStorage.setItem('prema.'+key,JSON.stringify(value));return true}
+  catch{return false}
+}
+const mantra = $('#mantra');
+mantra.value = read('mantra','count');
+let count;
+function loadJapa(){
+  const radha = mantra.value === 'radhaCount';
+  $('#japa h2').textContent = radha ? 'राधा राधा' : 'राधा कृष्ण';
+  $('#chant').textContent = radha ? 'Radha Radha' : 'Radha Krishna';
+  count = read(mantra.value,0);
+  displayCount();
+}
+mantra.onchange = () => {
+  save('mantra',mantra.value);
+  loadJapa();
+};
+function displayCount(){
+  $('#count').textContent=(count ? (count-1)%108+1 : 0)+' / 108';
+  $('#round').textContent='Completed rounds · '+Math.floor(count/108);
+}
+loadJapa();
+$('#count').onclick=()=>{count++;save(mantra.value,count);displayCount()};
+$('#reset').onclick=()=>{
+  if(count && confirm('Reset your chant count and completed rounds?')){
+    count=0;save(mantra.value,0);displayCount();
+  }
+};
+const entries=read('journal',[]);
+function render(){
+  $('#entries').replaceChildren();
+  for(const entry of entries){
+    const article=document.createElement('article');
+    const date=document.createElement('small');
+    date.textContent=entry.date;
+    article.append(date,entry.text);
+    $('#entries').append(article);
+  }
+}
+render();
+$('form').onsubmit=event=>{
+  event.preventDefault();
+  const text=$('textarea').value.trim();
+  if(!text){$('textarea').focus();return}
+  entries.unshift({text,date:new Date().toLocaleString()});
+  if(!save('journal',entries)){
+    entries.shift();
+    $('#status').textContent='Unable to save. Copy your reflection before leaving.';
+    return;
+  }
+  $('textarea').value='';
+  $('#status').textContent='Saved in this browser.';
+  render();
+};
+let audio;
+$('.sound').onclick=async()=>{
+  if(!audio){
+    audio=new AudioContext();
+    const buffer=audio.createBuffer(2,audio.sampleRate*12,audio.sampleRate);
+    for(let c=0;c<2;c++){
+      const samples=buffer.getChannelData(c);
+      let last=0;
+      for(let i=0;i<samples.length;i++){
+        last=.974*last+.035*(Math.random()*2-1);
+        samples[i]=last*(.68+.12*Math.sin(6*Math.PI*i/samples.length+c));
+      }
+    }
+    const stream=audio.createBufferSource();
+    stream.buffer=buffer;
+    stream.loop=true;
+    stream.connect(audio.destination);
+    stream.start();
+  }
+  const playing=$('.sound').getAttribute('aria-pressed')==='true';
+  if(playing) await audio.suspend(); else await audio.resume();
+  $('.sound').setAttribute('aria-pressed',String(!playing));
+  $('.sound span').textContent=playing?'River sounds':'Pause sounds';
+};
+
+const flute = $('audio');
+const track = $('#track');
+track.value = read('track','chant-soft.mp3');
+if(read('track','') === 'chant.mp3') track.value = 'chant-soft.mp3';
+if(!track.value) track.selectedIndex = 0;
+flute.src = track.value;
+track.onchange = () => {
+  save('track',track.value);
+  flute.src = track.value;
+  updateMusicButton();
+  flute.play().catch(updateMusicButton);
+};
+const musicButton = $('.flute');
+const volume = $('.volume input');
+volume.value = read('volume',35);
+function applyVolume(){
+  flute.volume = volume.valueAsNumber / 100;
+  flute.muted = volume.valueAsNumber === 0;
+  volume.setAttribute('aria-valuetext',volume.value+'%');
+}
+applyVolume();
+volume.oninput = () => {
+  applyVolume();
+  save('volume',volume.valueAsNumber);
+};
+function updateMusicButton(){
+  musicButton.querySelector('span').textContent = flute.paused ? '▶' : 'Ⅱ';
+  musicButton.title = (flute.paused ? 'Play ' : 'Pause ') + track.selectedOptions[0].text;
+  musicButton.setAttribute('aria-label', musicButton.title);
+}
+flute.onplay = flute.onpause = updateMusicButton;
+musicButton.onclick = async () => {
+  if (!flute.paused) return flute.pause();
+  try { await flute.play(); }
+  catch { updateMusicButton(); alert('Unable to play this track. Please check the audio file.'); }
+};
+
+updateMusicButton();
+flute.play().catch(error => {
+  if (error.name !== 'NotAllowedError') return;
+  const fallback = new AbortController();
+  function startOnInteraction(event){
+    if(event.type === 'keydown' && (event.key === 'Tab' || event.metaKey || event.ctrlKey)) return;
+    fallback.abort();
+    if(!musicButton.contains(event.target) && flute.paused) flute.play().catch(updateMusicButton);
+  }
+  for(const type of ['click','keydown']){
+    document.addEventListener(type,startOnInteraction,{capture:true,signal:fallback.signal});
+  }
+  flute.addEventListener('playing',()=>fallback.abort(),{once:true});
+});
+
+function changeTrack(direction){
+  track.selectedIndex = (track.selectedIndex + direction + track.length) % track.length;
+  track.onchange();
+}
+$('#prev').onclick=()=>changeTrack(-1);
+$('#next').onclick=()=>changeTrack(1);
+
+const menu=$('#menu');
+const navigation=$('#navigation');
+function setMenu(open){
+  navigation.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+}
+menu.onclick=()=>setMenu(!navigation.classList.contains('open'));
+document.addEventListener('click',event=>{
+  if(!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && navigation.classList.contains('open')){
+    setMenu(false);
+    menu.focus();
+  }
+});
+function highlightSection(){
+  let active='#home';
+  for(const id of ['#music','#wisdom','#guruji']){
+    if($(id).getBoundingClientRect().top <= 115) active=id;
+  }
+  for(const link of navigation.querySelectorAll('a')){
+    if(link.hash===active) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll',highlightSection,{passive:true});
+highlightSection();
