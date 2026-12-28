@@ -5,7 +5,12 @@
 <meta name="theme-color" content="#fffbf3">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radha Smaran · My journey to Radha Krishna</title>
+<meta name="author" content="Rajan Sigdel">
+<meta property="og:title" content="Radha Smaran · राधा स्मरण">
+<meta property="og:url" content="https://rink088.github.io/radha-smaran/">
+<meta property="og:image" content="https://rink088.github.io/radha-smaran/Radha-Smaran-Share.png">
+<meta property="og:description" content="Listen to devotional dhuns, practise japa and explore daily wisdom.">
+<title>Radha Smaran · राधा स्मरण · My journey to Radha Krishna</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="wisdom.js"></script>
 <script defer src="app.js"></script>
@@ -13,8 +18,8 @@
 <body id="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lotus" viewBox="0 0 48 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 34Q10 21 24 3Q38 21 24 34ZM24 34Q6 32 8 10Q15 12 18 18M24 34Q42 32 40 10Q33 12 30 18M8 21L1 19Q6 39 24 34Q42 39 47 19L40 21"/></g></symbol></svg>
 <header>
-<a class="brand" href="#home"><svg><use href="#lotus"/></svg>Radha Smaran</a>
-<nav id="navigation"><a href="#home">Home</a><a href="#wisdom">Daily Wisdom</a><a href="#guruji">Guruji</a><button data-open="japa">Japa</button><a href="#music">Dhuns</a></nav><button class="journal" data-open="journal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>My Journal</button><button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" title="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button>
+<a class="brand" href="#home"><svg><use href="#lotus"/></svg><div>Radha Smaran<small lang="ne">राधा स्मरण</small></div></a>
+<nav id="navigation"><a href="#home">Home</a><a href="#wisdom">Daily Wisdom</a><a href="#guruji">Guruji</a><button data-open="japa">Japa</button><a href="#music">Dhuns</a></nav><div class="utilities"><button class="share" data-open="sharing" aria-label="Share Radha Smaran" title="Share Radha Smaran"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><button class="journal" aria-label="My Journal" data-open="journal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg><span>My Journal</span></button></div><button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" title="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button>
 </header>
 <main>
 <section class="hero">
@@ -60,7 +65,16 @@
 <small>Read more at <a href="https://radhakelikunj.com/about/about-maharaj-ji/">Radha Keli Kunj</a> and <a href="https://bhajanmarg.com/en/spiritual-journey-of-premanand-ji-maharaj-quest-to-varanasi/">Bhajan Marg</a></small>
 </div></div></section>
 </main>
-<footer><a class="brand" href="#home"><svg><use href="#lotus"/></svg>Radha Smaran</a><span lang="hi">राधे राधे</span><a href="#home">Back to top ↑</a></footer>
+<footer><a class="brand" href="#home"><svg><use href="#lotus"/></svg><div>Radha Smaran<small lang="ne">राधा स्मरण</small></div></a><div>Developed by <strong>Rajan Sigdel</strong></div><a href="#home">Back to top ↑</a></footer>
+<dialog id="sharing" aria-labelledby="shareHeading">
+<button class="close" aria-label="Close">×</button>
+<h2 id="shareHeading">Share Radha Smaran</h2>
+<img id="poster" loading="lazy" width="216" height="270" src="Radha-Smaran-Share.png" alt="Radha Smaran · राधा स्मरण QR poster">
+<button id="sendPoster" hidden>Share QR poster &amp; link</button>
+<p id="shareTip" role="status">Save the poster and attach it to your WhatsApp message.</p>
+<a class="whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=Radha%20Smaran%20%C2%B7%20राधा%20स्मरण%0Ahttps%3A%2F%2Frink088.github.io%2Fradha-smaran%2F%0AQR%20poster%3A%20https%3A%2F%2Frink088.github.io%2Fradha-smaran%2FRadha-Smaran-Share.png">Send links on WhatsApp ↗</a>
+<a class="write" download="Radha-Smaran-Share.png" href="Radha-Smaran-Share.png">Download QR poster</a>
+</dialog>
 <dialog id="japa" aria-label="Japa counter"><button class="close" aria-label="Close">×</button>
 <svg><use href="#lotus"/></svg><h2 lang="hi">राधा कृष्ण</h2>
 <select id="mantra" aria-label="Japa mantra"><option value="count">Radha Krishna</option><option value="radhaCount">Radha Naam Dhun</option></select>

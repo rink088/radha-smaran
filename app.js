@@ -206,3 +206,28 @@ function highlightSection(){
 }
 window.addEventListener('scroll',highlightSection,{passive:true});
 highlightSection();
+
+const publicLink='https://rink088.github.io/radha-smaran/';
+const posterButton=$('#sendPoster');
+const shareTip=$('#shareTip');
+async function preparePoster(){
+  if(!navigator.share || !navigator.canShare || posterButton.onclick) return;
+  try{
+    const response=await fetch($('#poster').src);
+    if(!response.ok) return;
+    const file=new File([await response.blob()],'Radha-Smaran-Share.png',{type:'image/png'});
+    const payload={files:[file],text:'Radha Smaran · राधा स्मरण\n'+publicLink};
+    if(!navigator.canShare(payload)) return;
+    posterButton.hidden=false;
+    shareTip.textContent='Choose WhatsApp in the share menu.';
+    posterButton.onclick=async()=>{
+      try{await navigator.share(payload)}
+      catch(error){
+        if(error.name!=='AbortError') shareTip.textContent='Download the poster and attach it to your WhatsApp message.';
+      }
+    };
+  }catch{
+    // The direct download and WhatsApp links also work without file sharing.
+  }
+}
+$('.share').addEventListener('click',preparePoster);
