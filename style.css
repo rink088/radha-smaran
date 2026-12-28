@@ -198,3 +198,42 @@ summary{cursor:pointer;padding:6px}
 @media(min-width:851px) and (max-width:1140px){.mix .sound span{display:none}}
 @media(max-width:850px){.mix .sound span{display:inline}.volume{margin-right:auto}.volume input{width:26vw}}
 @media(max-width:420px){.mix{gap:5px}.mix .sound{padding:9px 7px;gap:4px}.volume{gap:4px}.volume input{width:21vw}}
+
+/* Opening blessing */
+#welcome{
+  position:fixed;inset:0;z-index:20;overflow:hidden;cursor:pointer;
+  display:grid;align-items:center;
+  background:linear-gradient(90deg,#fff6e6 2%,#fff6e6ed 32%,transparent 67%),url(vrindavan.png) right center/cover no-repeat #fff6e6;
+  animation:welcomeAway .85s ease 3.25s forwards;
+}
+.greeting{width:49%;text-align:center;color:#913e50;position:relative;z-index:1;
+  font-family:"Kohinoor Devanagari","Nirmala UI",sans-serif;
+  animation:blessingIn 1s ease-out both}
+.greeting svg{width:60px;height:50px;color:#ad7433}
+.greeting .label:before,.greeting .label:after{width:90px}
+.radhe{font-size:clamp(62px,7.6vw,155px);line-height:1.45;margin-top:20px;text-shadow:0 3px 16px #fff9eb}
+.greeting p{margin:0 auto;width:90%;font:normal clamp(17px,1.6vw,32px)/1.8 "Kohinoor Devanagari","Nirmala UI",sans-serif;color:#794931}
+.petals{position:absolute;inset:0}
+.petals i{position:absolute;top:-40px;animation:driftDown var(--fall) linear var(--delay) infinite}
+.petals i:before{content:"";display:block;width:var(--size);aspect-ratio:.72;
+  background:radial-gradient(ellipse at 12% 15%,#ffe4da,var(--tint) 63%,#b84a5680);
+  border-radius:90% 14% 80% 18%;box-shadow:inset 2px 1px 4px #fff6;
+  animation:sway var(--turn) ease-in-out var(--delay) infinite alternate}
+@keyframes driftDown{to{transform:translateY(calc(100vh + 90px))}}
+@keyframes sway{from{transform:translateX(-28px) rotate(-48deg) rotateX(20deg)}to{transform:translateX(32px) rotate(132deg) rotateX(135deg)}}
+@keyframes blessingIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes welcomeAway{to{opacity:0;visibility:hidden}}
+@media(max-aspect-ratio: 3/2){
+  #welcome{background:linear-gradient(90deg,#fff6e6 0%,#fff6e6f0 32%,transparent 67%),url(vrindavan.png) 76% center/cover no-repeat #fff6e6}
+}
+@media(max-aspect-ratio: 1/1){
+  #welcome{background:linear-gradient(transparent 32%,#fff6e6 57%),url(vrindavan.png) 88% top/auto 58% no-repeat #fff6e6;align-items:end}
+  .greeting{width:100%;padding-bottom:12vh}
+  .radhe{font-size:clamp(50px,15vw,100px);margin-top:8px}
+  .greeting svg{height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  #welcome{animation-duration:0s;animation-delay:2.5s}
+  .greeting{animation:none}
+  .petals{display:none}
+}

@@ -329,3 +329,32 @@ volume.addEventListener('input',syncBirds);
 flute.addEventListener('playing',syncBirds);
 flute.addEventListener('pause',syncBirds);
 syncBirds();
+
+const welcome = $('#welcome');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const colors=['#f3969f','#e88292','#ffbe9d','#ed9aa7'];
+  const total=innerWidth<650?24:54;
+  for(let i=0;i<total;i++){
+    const petal=document.createElement('i');
+    petal.style.left=((i+Math.random())*100/total)+'%';
+    petal.style.opacity=.45+Math.random()*.45;
+    petal.style.setProperty('--fall',(7+Math.random()*6)+'s');
+    petal.style.setProperty('--turn',(1.6+Math.random()*2)+'s');
+    petal.style.setProperty('--delay',(-Math.random()*14)+'s');
+    petal.style.setProperty('--size',(7+Math.random()*11)+'px');
+    petal.style.setProperty('--tint',colors[i%colors.length]);
+    $('.petals').append(petal);
+  }
+}
+const opening=new AbortController();
+function closeWelcome(){
+  opening.abort();
+  welcome.remove();
+}
+for(const event of ['click','keydown','wheel','touchmove']){
+  window.addEventListener(event,closeWelcome,{signal:opening.signal,passive:true});
+}
+welcome.addEventListener('animationend',event=>{
+  if(event.animationName==='welcomeAway') closeWelcome();
+});
+setTimeout(closeWelcome,4500);
