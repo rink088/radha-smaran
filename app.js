@@ -219,11 +219,11 @@ async function preparePoster(){
     const payload={files:[file],text:'Radha Smaran · राधा स्मरण\n'+publicLink};
     if(!navigator.canShare(payload)) return;
     posterButton.hidden=false;
-    shareTip.textContent='Choose WhatsApp in the share menu.';
+    shareTip.textContent='Choose an app for the poster, or send a link below.';
     posterButton.onclick=async()=>{
       try{await navigator.share(payload)}
       catch(error){
-        if(error.name!=='AbortError') shareTip.textContent='Download the poster and attach it to your WhatsApp message.';
+        if(error.name!=='AbortError') shareTip.textContent='Download the poster to attach it manually.';
       }
     };
   }catch{
@@ -231,3 +231,25 @@ async function preparePoster(){
   }
 }
 $('.share').addEventListener('click',preparePoster);
+
+const caption = 'Radha Smaran · राधा स्मरण\n' + publicLink;
+const links = encodeURIComponent(caption + '\nQR poster: ' + publicLink + 'Radha-Smaran-Share.png');
+$('#wa').href='https://wa.me/?text='+links;
+$('#fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(publicLink);
+$('#xpost').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(caption);
+$('#viber').href='viber://forward?text='+links;
+$('#line').href='https://line.me/R/share?text='+links;
+$('#caption').value=caption;
+async function copyShareText(button,text){
+  try{
+    await navigator.clipboard.writeText(text);
+    const label=button.textContent;
+    button.textContent='Copied!';
+    button.disabled=true;
+    setTimeout(()=>{button.textContent=label;button.disabled=false},1800);
+  }catch{
+    window.prompt('Select and copy this text',text);
+  }
+}
+$('#copyLink').onclick=()=>copyShareText($('#copyLink'),publicLink);
+$('#copyCaption').onclick=()=>copyShareText($('#copyCaption'),caption);

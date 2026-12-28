@@ -159,10 +159,21 @@ footer span{display:none}
 #sharing{padding:38px 20px 32px;width:min(94%,425px)}
 #sharing h2{font-size:28px}
 #poster{display:block;margin:14px auto;width:min(216px,37vh);height:auto;border-radius:12px}
-#sendPoster,.whatsapp{background:var(--rose);color:white;font:15px Arial;padding:14px 24px;border-radius:26px}
-.whatsapp{display:block;width:fit-content;margin:12px auto 20px;background:#176b4b}
+#sendPoster{background:var(--rose);color:white;font:15px Arial;padding:14px 24px;border-radius:26px}
 #shareTip{font-size:15px;line-height:1.4;margin:10px auto;max-width:300px}
 @media(max-width:1150px){header{padding-inline:3%}nav{gap:1.7vw}.share span{display:none}header .brand{font-size:24px}.utilities{gap:4px}.journal{padding:10px 12px}}
 @media(max-width:950px){.journal span{display:none}.journal svg{display:block}.journal{padding:9px}}
 @media(max-width:850px){.utilities{margin-left:auto}header .brand small{font-size:13px}footer{flex-direction:column;gap:20px}}
 @media(max-width:420px){header .brand{font-size:clamp(17px,5vw,21px)}.utilities{gap:0}.share{padding:8px}}
+#sharing{max-height:92dvh;padding-top:28px}
+#sharing h2{font-size:clamp(21px,5vw,27px)}
+#poster{width:min(170px,25vh)}
+.networks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.networks>*,#copyCaption{padding:12px 6px;border-radius:22px;color:white;font:15px Arial;background:var(--rose)}
+#wa{background:#176b4b}#fb{background:#165dc1}#xpost{background:#242323}#viber{background:#6848a8}#line{background:#08783d}
+#socialUpload{margin:18px 0;color:var(--rose)}
+summary{cursor:pointer;padding:6px}
+#socialUpload p{font-size:15px;line-height:1.4}
+#caption{min-height:76px;font:14px/1.5 Arial;padding:8px;margin-bottom:8px}
+#copyCaption{font-size:13px;padding:10px}
+#socialUpload a{display:inline-block;margin:8px 4px}
