@@ -1,7 +1,9 @@
 // Bump the cache version when releasing updated site files.
 const prefix='radha-smaran-offline-';
-const version=prefix+'2';
+const version=prefix+'3';
 const files=[
+  'calendar/astronomy.js','calendar/months.js','calendar/patro.js','calendar/patro.css',
+  'calendar/astronomy-LICENSE.txt','calendar/miti-LICENSE.txt',
   'index.html','about.html','style.css','refine.css','app.js','meditation.js','wisdom.js','mantras.js','install.js',
   'manifest.webmanifest','lotus-180.png','lotus-192.png','lotus-512.png','lotus.svg',
   'birds.png','vrindavan.png','guruji.jpg','Radha-Smaran-Share.png',

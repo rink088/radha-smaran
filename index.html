@@ -24,6 +24,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script defer src="install.js"></script>
+<link rel="stylesheet" href="calendar/patro.css">
+<script defer src="calendar/astronomy.js"></script>
+<script defer src="calendar/months.js"></script>
+<script defer src="calendar/patro.js"></script>
 </head>
 <body id="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lotus" viewBox="0 0 48 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 34Q10 21 24 3Q38 21 24 34ZM24 34Q6 32 8 10Q15 12 18 18M24 34Q42 32 40 10Q33 12 30 18M8 21L1 19Q6 39 24 34Q42 39 47 19L40 21"/></g></symbol></svg>
@@ -67,6 +71,10 @@
 
 </button>
 <a class="teacher" href="#guruji"><div class="portrait"></div><div><span>Premanand Ji Maharaj</span><small>जीवन परिचय &nbsp;→</small></div></a>
+<button id="openPatro" data-open="patro" aria-haspopup="dialog">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2M14 15h2"/></svg>
+<strong id="miti" lang="ne">नेपाली मिति</strong><span id="lunarNow" lang="ne"></span><span class="openLabel">पात्रो · Panchang →</span>
+</button>
 </section>
 
 <section class="hero">
@@ -216,6 +224,36 @@
 <p>Artwork, instrumental dhuns and bird ambience were created with AI.</p>
 <div><a href="about.html#credits">Copyright &amp; credits</a><a href="about.html#privacy">Privacy</a><a href="about.html#terms">Terms of use</a><a href="about.html#requests">Request a correction or removal</a></div>
 </div>
+<dialog id="patro" aria-labelledby="patroTitle">
+<button class="close" aria-label="Close calendar">×</button>
+<div class="patroHead">
+<h2 id="patroTitle" lang="ne">नेपाली पात्रो</h2>
+<div class="cities" aria-label="Panchang location" role="group">
+<button data-city="ktm">Kathmandu</button><button data-city="vri">Vrindavan</button>
+</div></div>
+<div class="patroBody">
+<div class="monthView">
+<div class="monthNav"><button id="prevBs" aria-label="Previous month">‹</button>
+<div><strong id="bsTitle" lang="ne"></strong><span id="adRange"></span></div>
+<button id="nextBs" aria-label="Next month">›</button></div>
+<div id="week" class="dates" lang="ne"></div>
+<div id="bsGrid" class="dates"></div>
+<div class="legend"><span>◇ एकादशी</span><span>○ पूर्णिमा</span><span>● औँसी</span><span>✦ पर्व</span></div>
+<button id="bsToday">आज · Today</button>
+</div>
+<div id="dailyPatro" aria-live="polite">
+<div class="label" lang="ne">आजको पञ्चाङ्ग</div>
+<h3 id="chosenBs" lang="ne"></h3>
+<div id="chosenAd"></div>
+<div id="festival" lang="ne"></div>
+<div class="sunTimes"><div>☀ Sunrise<strong id="rise"></strong></div><div>☾ Sunset<strong id="set"></strong></div></div>
+<dl id="limbs"></dl>
+</div></div>
+<details class="patroNotes"><summary>How dates are calculated · पात्रोबारे</summary>
+<p>The date follows the selected city. Panchang shows the weekday, lunar phase and divisions at local sunrise. Times are estimates for the city centre, using a level horizon and an approximate Lahiri ayanamsha. A lunar day may span two sunrises or fall between them.</p>
+<p>The symbols show sunrise tithis, not prescribed fasting dates. Selected Nepal festivals are included for BS 2083. Check your local tradition for observances. Month tables cover BS 2000–2090. Future dates may change.</p>
+<p lang="ne">पञ्चाङ्ग छानिएको स्थानको सूर्योदयमा आधारित छ। व्रत र पर्वको निर्णयका लागि स्थानीय पात्रो हेर्नुहोस्।</p></details>
+</dialog>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <button class="close" aria-label="Close">×</button>
 <img src="lotus-180.png" width="72" height="72" alt="">

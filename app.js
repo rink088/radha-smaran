@@ -384,14 +384,14 @@ for(let i=0;i<60;i++){
     dialMark('#numerals','text',{x:71*Math.sin(angle),y:5-71*Math.cos(angle)}).textContent=i/5||12;
   }
 }
-let localClock=read('localClock',false);
+let clockMode=read('clockMode',read('localClock',false)?'local':'vri');
 let clockTime,clockDate;
 function configureClock(){
-  const timeZone=localClock?undefined:'Asia/Kolkata';
+  const timeZone={vri:'Asia/Kolkata',ktm:'Asia/Kathmandu'}[clockMode];
   clockTime=new Intl.DateTimeFormat('en-GB',{timeZone,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'});
   clockDate=new Intl.DateTimeFormat('en-GB',{timeZone,weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  $('#zone').textContent=localClock?'My local time':'Vrindavan · IST';
-  const action=localClock?'Show Vrindavan time':'Show my local time';
+  $('#zone').textContent={local:'My local time',vri:'Vrindavan · IST',ktm:'Kathmandu · NPT'}[clockMode];
+  const action={local:'Show Vrindavan time',vri:'Show Kathmandu time',ktm:'Show my local time'}[clockMode];
   $('#zoneSwitch').title=action;
   $('#zoneSwitch').setAttribute('aria-label',action);
   updateClock();
@@ -407,8 +407,8 @@ function updateClock(){
   $('#zoneSwitch').setAttribute('aria-label', $('#zone').textContent+' '+$('#digital').textContent+' '+$('#calendar').textContent+'. '+$('#zoneSwitch').title);
 }
 $('#zoneSwitch').onclick=()=>{
-  localClock=!localClock;
-  save('localClock',localClock);
+  clockMode={vri:'ktm',ktm:'local',local:'vri'}[clockMode];
+  save('clockMode',clockMode);
   configureClock();
 };
 configureClock();

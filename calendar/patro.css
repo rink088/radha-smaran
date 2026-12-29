@@ -1,0 +1,66 @@
+#openPatro{grid-column:1/-1;grid-row:3;display:flex;align-items:center;justify-content:center;gap:18px;width:100%;color:#6e4833;border-top:1px solid #d3b58070;padding:11px 0;font-size:15px}
+#openPatro svg{width:19px;height:19px;margin-right:-10px;color:#985a32}
+#miti{font-size:18px;color:var(--rose);font-weight:600}
+.openLabel{color:var(--rose);font-weight:600;font-size:14px}
+#openPatro:hover .openLabel{text-decoration:underline;text-underline-offset:4px}
+#patro{padding:0;width:min(94%,880px);max-height:92dvh;overscroll-behavior:contain}
+#patro .close{z-index:2;top:9px;right:9px;color:#6f3e28;background:#fffaf1ed}
+.patroHead{padding:22px 0;background:linear-gradient(#fffaee45,#fffaee22),url(../birds.png) center 41% /cover}
+#patroTitle{margin:0 0 10px;font:500 31px/1.5 "Kohinoor Devanagari",sans-serif}
+.cities{display:inline-flex;background:var(--paper);border-radius:24px;border:1px solid #d8b993;padding:3px}
+.cities button,#bsToday{padding:8px 14px;border-radius:20px;color:#793542;font:500 14px var(--ui)}
+.cities [aria-pressed=true],#bsGrid [aria-pressed=true]{background:var(--rose);color:white}
+.patroBody{display:grid;grid-template-columns:1.3fr 1fr;padding:26px;gap:24px;align-items:center}
+.monthNav,.sunTimes{display:flex;align-items:center;justify-content:space-between}
+.monthNav button{border:1px solid #dfc398;border-radius:50%;width:40px;height:40px;font:28px Georgia;color:var(--rose)}
+.monthNav button:disabled{opacity:.3}
+#bsTitle{color:var(--rose);font-size:22px}
+#adRange{display:block;font:13px var(--ui);margin-top:2px}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+#week{font-size:13px;color:#725139;margin:16px 0 6px}
+#bsGrid button.saturday:not([aria-pressed=true]){color:var(--rose)}
+#week span:last-child{color:var(--rose)}
+#bsGrid button{position:relative;display:grid;place-content:center;height:48px;border-radius:12px;line-height:1.1}
+#bsGrid button:hover:not([aria-pressed=true]),#bsToday{background:#f6e6db}
+#bsGrid b{font-weight:500;font-size:18px}
+#bsGrid span{font-size:11px;opacity:.85}
+#bsGrid i{position:absolute;right:1px;top:2px;color:#a26722;font:12px Georgia}
+#bsGrid [aria-pressed=true] i{color:#ffedb2}
+#bsGrid [aria-current]{box-shadow:inset 0 0 0 1px var(--rose)}
+.legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0;color:#875320;font-size:13px}
+#dailyPatro{background:#faf0e1;border-radius:20px;padding:24px 18px}
+#dailyPatro .label{font:16px var(--ui);letter-spacing:0;gap:6px;color:#855527}
+#dailyPatro .label:before,#dailyPatro .label:after{width:24px}
+#chosenBs{font-size:20px;color:var(--rose);font-weight:500;margin:10px 0 4px}
+#chosenAd,#festival,.sunTimes{font:14px var(--ui)}
+#festival:not(:empty){margin-top:10px;color:var(--rose)}
+.sunTimes{justify-content:space-around;padding:15px 0;color:#885724}
+.sunTimes strong{display:block;font-size:17px;font-weight:500;color:#4a3429;margin-top:3px}
+#limbs{display:grid;grid-template-columns:auto 1fr;text-align:left;margin:0}
+#limbs>*{border-top:1px solid #dfcdb2;padding:9px 0;margin:0}
+#limbs dt{font-size:14px}
+#limbs dd{text-align:right;color:var(--rose);font-weight:500}
+.patroNotes{padding:0 24px 22px;font-size:14px;color:var(--rose)}
+.patroNotes p{font:15px/1.6 var(--ui);text-align:left}
+@media(max-width:820px){
+ #clock{row-gap:0}
+ #openPatro{gap:12px;font-size:13px}
+ #patro .patroBody{grid-template-columns:1fr;padding:14px;gap:16px}
+ #patro{width:min(96%,480px)}
+ .patroHead{padding:24px 0 12px}
+ #patroTitle{font-size:22px}
+ #bsGrid button{height:43px}
+ #bsGrid b{font-size:16px}
+ #bsGrid i{font-size:10px}
+ #week,.legend{font-size:12px}
+ .legend{gap:8px}
+}
+@media(max-width:580px){
+ #openPatro{display:grid;grid-template-columns:1fr auto;text-align:left;gap:2px;padding:8px 5px}
+ #openPatro svg{display:none}
+ #miti{font-size:16px}
+ .openLabel{grid-area:1/2/3/3;font-size:13px}
+ #lunarNow{font-size:12px}
+ .patroHead{background-size:100% auto}
+ .cities button{font-size:12px;padding:7px 12px}
+}

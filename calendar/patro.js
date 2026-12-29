@@ -1,0 +1,175 @@
+(()=>{
+  const DAY=86400000;
+  const cities={
+    vri:{lat:27.58,lon:77.70,tz:'Asia/Kolkata',name:'वृन्दावन',zone:'IST'},
+    ktm:{lat:27.7172,lon:85.324,tz:'Asia/Kathmandu',name:'काठमाडौं',zone:'NPT'}
+  };
+  let city=read('patroCity',clockMode==='local'?'ktm':clockMode);
+  const months='वैशाख जेठ असार साउन भदौ असोज कात्तिक मंसिर पुस माघ फागुन चैत'.split(' ');
+  const weekdays='आइतबार सोमबार मंगलबार बुधबार बिहीबार शुक्रबार शनिबार'.split(' ');
+  const names='प्रतिपदा द्वितीया तृतीया चतुर्थी पञ्चमी षष्ठी सप्तमी अष्टमी नवमी दशमी एकादशी द्वादशी त्रयोदशी चतुर्दशी'.split(' ');
+  const stars='अश्विनी भरणी कृत्तिका रोहिणी मृगशिरा आर्द्रा पुनर्वसु पुष्य आश्लेषा मघा पूर्वाफाल्गुनी उत्तराफाल्गुनी हस्त चित्रा स्वाती विशाखा अनुराधा ज्येष्ठा मूल पूर्वाषाढा उत्तराषाढा श्रवण धनिष्ठा शतभिषा पूर्वभाद्रपदा उत्तरभाद्रपदा रेवती'.split(' ');
+  const yogas='विष्कम्भ प्रीति आयुष्मान् सौभाग्य शोभन अतिगण्ड सुकर्मा धृति शूल गण्ड वृद्धि ध्रुव व्याघात हर्षण वज्र सिद्धि व्यतीपात वरीयान् परिघ शिव सिद्ध साध्य शुभ शुक्ल ब्रह्म इन्द्र वैधृति'.split(' ');
+  const karanas='बव बालव कौलव तैतिल गर वणिज विष्टि'.split(' ');
+  const festivals={
+    '2026-04-14':'नेपाली नयाँ वर्ष','2026-05-01':'बुद्ध जयन्ती','2026-08-28':'जनै पूर्णिमा',
+    '2026-09-04':'श्रीकृष्ण जन्माष्टमी','2026-09-14':'हरितालिका तीज','2026-09-19':'राधाष्टमी',
+    '2026-10-11':'घटस्थापना','2026-10-17':'फूलपाती','2026-10-18':'महाअष्टमी',
+    '2026-10-20':'महानवमी','2026-10-21':'विजया दशमी','2026-11-08':'लक्ष्मी पूजा',
+    '2026-11-09':'गाई पूजा','2026-11-10':'गोवर्धन पूजा','2026-11-11':'भाइटीका','2026-11-15':'छठ पर्व',
+    '2026-12-24':'योमरी पुन्हि','2026-12-30':'तमु ल्होसार','2027-01-15':'माघे सङ्क्रान्ति',
+    '2027-02-11':'सरस्वती पूजा','2027-03-06':'महाशिवरात्रि','2027-03-21':'फागु पूर्णिमा'
+  };
+  const digits=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+  const iso=day=>new Date(day*DAY).toISOString().slice(0,10);
+  const ad=(day,format)=>new Date(day*DAY).toLocaleDateString('en-GB',{timeZone:'UTC',...format});
+  const weekday=day=>new Date(day*DAY).getUTCDay();
+  const monthList=[];
+  let start=Date.UTC(1943,3,14)/DAY;
+  bsYears.forEach((year,y)=>year.forEach((length,m)=>{
+    monthList.push({start,length,name:months[m],year:y+2000});
+    start+=length;
+  }));
+  function miti(day){
+    const index=monthList.findIndex(m=>day>=m.start&&day<m.start+m.length);
+    if(index<0) return null;
+    const month=monthList[index];
+    const number=day-month.start+1;
+    return {index,month,number,text:digits(number)+' '+month.name+' '+digits(month.year)};
+  }
+  function today(){
+    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cities[city].tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+    const part=type=>Number(parts.find(p=>p.type===type).value);
+    return Date.UTC(part('year'),part('month')-1,part('day'))/DAY;
+  }
+  const wrap=x=>(x%360+360)%360;
+  const memo=new Map();
+  function panchang(day){
+    const key=city+day;
+    if(memo.has(key)) return memo.get(key);
+    const place=cities[city];
+    const observer=new Astronomy.Observer(place.lat,place.lon,0);
+    const event=direction=>Astronomy.SearchRiseSet(Astronomy.Body.Sun,observer,direction,new Date(day*DAY-6*3600000),1).date;
+    const rise=event(1);
+    const sun=Astronomy.SunPosition(rise).elon;
+    const moon=Astronomy.EclipticGeoMoon(rise).lon;
+    const angle=wrap(moon-sun);
+    const t=Math.floor(angle/12),k=Math.floor(angle/6);
+    // Approximate Lahiri offset at J2000 plus annual precession in degrees.
+    const offset=23.8571+(rise.getTime()-Date.UTC(2000,0,1,12))/(DAY*365.2425)*50.29/3600;
+    const time=d=>new Date(d.getTime()+30000).toLocaleTimeString('en-US',{timeZone:place.tz,hour:'numeric',minute:'2-digit'});
+    const result={
+      rise:time(rise),set:time(event(-1)),paksha:t<15?'शुक्ल':'कृष्ण',
+      tithi:t===14?'पूर्णिमा':t===29?'औँसी':names[t%15],
+      star:stars[Math.floor(wrap(moon-offset)*27/360)],
+      yoga:yogas[Math.floor(wrap(moon+sun-2*offset)*27/360)],
+      karana:k===0?'किंस्तुघ्न':k>=57?['शकुनि','चतुष्पद','नाग'][k-57]:karanas[(k-1)%7],
+      mark:t%15===10?'◇':t===14?'○':t===29?'●':''
+    };
+    if(memo.size>400) memo.clear();
+    memo.set(key,result);
+    return result;
+  }
+  let selected=today(),current=selected;
+  function summary(){
+    const bs=miti(current);
+    $('#miti').textContent=bs?bs.text:'नेपाली पात्रो';
+    const info=panchang(current);
+    $('#lunarNow').textContent=cities[city].name+' · '+info.paksha+' '+info.tithi;
+  }
+  for(const word of ['आइत','सोम','मंगल','बुध','बिही','शुक्र','शनि']){
+    const span=document.createElement('span');
+    span.textContent=word;
+    $('#week').append(span);
+  }
+  function display(){
+    const bs=miti(selected);
+    if(!bs){
+      $('#patro .patroBody').textContent='Calendar available for BS 2000–2090.';
+      return;
+    }
+    const {month,index}=bs;
+    document.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',String(city===b.dataset.city)));
+    $('#prevBs').disabled=index===0;
+    $('#nextBs').disabled=index===monthList.length-1;
+    $('#bsTitle').textContent=month.name+' '+digits(month.year);
+    $('#adRange').textContent=ad(month.start,{month:'short',year:'numeric'})+' – '+ad(month.start+month.length-1,{month:'short',year:'numeric'});
+    const grid=$('#bsGrid');
+    grid.replaceChildren();
+    for(let i=0;i<month.length;i++){
+      const day=month.start+i;
+      const button=document.createElement('button');
+      const item=panchang(day);
+      const marks=item.mark+(festivals[iso(day)]?'✦':'');
+      if(!i) button.style.gridColumnStart=weekday(day)+1;
+      if(weekday(day)===6) button.classList.add('saturday');
+      if(day===current) button.setAttribute('aria-current','date');
+      button.setAttribute('aria-pressed',String(day===selected));
+      button.setAttribute('aria-label',digits(i+1)+' '+month.name+', '+iso(day)+', '+item.tithi);
+      button.innerHTML='<b>'+digits(i+1)+'</b><span>'+Number(iso(day).slice(-2))+'</span><i>'+marks+'</i>';
+      button.onclick=()=>{
+        selected=day;
+        grid.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+        button.setAttribute('aria-pressed','true');
+        details();
+      };
+      grid.append(button);
+    }
+    details();
+  }
+  function details(){
+    const data=panchang(selected),place=cities[city];
+    $('#dailyPatro .label').textContent=selected===current?'आजको पञ्चाङ्ग':'दैनिक पञ्चाङ्ग';
+    $('#chosenBs').textContent=miti(selected).text+' · '+weekdays[weekday(selected)];
+    $('#chosenAd').textContent=ad(selected,{dateStyle:'medium'})+' · '+place.zone;
+    const event=festivals[iso(selected)];
+    $('#festival').textContent=event?'✦ '+event+' · नेपाल':'';
+    $('#rise').textContent=data.rise;
+    $('#set').textContent=data.set;
+    $('#limbs').replaceChildren();
+    for(const [label,value] of [['पक्ष · Paksha',data.paksha],['तिथि · Tithi',data.tithi],['नक्षत्र · Nakshatra',data.star],['योग · Yoga',data.yoga],['करण · Karana',data.karana]]){
+      const term=document.createElement('dt'),desc=document.createElement('dd');
+      term.textContent=label;
+      desc.textContent=value;
+      desc.lang='ne';
+      $('#limbs').append(term,desc);
+    }
+  }
+  function move(step){
+    const bs=miti(selected),other=monthList[bs.index+step];
+    if(other){selected=other.start+Math.min(bs.number,other.length)-1;display()}
+  }
+  function sync(force=false){
+    const date=today();
+    if(!force&&date===current) return;
+    if(selected===current) selected=date;
+    current=date;
+    summary();
+    if($('#patro').open) display();
+  }
+  document.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{
+    city=b.dataset.city;
+    if(clockMode!=='local'){
+      clockMode=city;
+      save('clockMode',city);
+      configureClock();
+    }
+    save('patroCity',city);
+    sync(true);
+  });
+  $('#zoneSwitch').addEventListener('click',()=>{
+    if(clockMode!=='local'){city=clockMode;save('patroCity',city)}
+    sync(true);
+  });
+  $('#openPatro').addEventListener('click',()=>{
+    current=selected=today();
+    display();
+    $('#patro').scrollTop=0;
+  });
+  $('#prevBs').onclick=()=>move(-1);
+  $('#nextBs').onclick=()=>move(1);
+  $('#bsToday').onclick=()=>{selected=today();display()};
+  summary();
+  setInterval(()=>sync(),10000);
+  document.addEventListener('visibilitychange',()=>sync());
+})();
