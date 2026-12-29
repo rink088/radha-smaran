@@ -64,3 +64,11 @@
  .patroHead{background-size:100% auto}
  .cities button{font-size:12px;padding:7px 12px}
 }
+#soon{display:block;color:var(--rose);font-weight:600;line-height:1.6}
+#reminders{margin:12px 5% 0;background:#fbefde;border:1px solid #ead4b8;border-radius:16px;padding:11px 14px;font-size:14px;color:#673925}
+#reminders summary{cursor:pointer;color:var(--rose);font-weight:600}
+#reminders p{font-size:13px;line-height:1.55;margin:10px auto;max-width:52ch}
+#reminders label{display:inline-flex;align-items:center;padding:8px;gap:5px}
+#reminders input{width:17px;height:17px;accent-color:var(--rose)}
+#reminders button{display:block;margin:6px auto;padding:11px 20px;background:var(--rose);color:white;border-radius:24px}
+#reminders button:disabled{opacity:.5}

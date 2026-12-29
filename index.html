@@ -73,7 +73,7 @@
 <a class="teacher" href="#guruji"><div class="portrait"></div><div><span>Premanand Ji Maharaj</span><small>जीवन परिचय &nbsp;→</small></div></a>
 <button id="openPatro" data-open="patro" aria-haspopup="dialog">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2M14 15h2"/></svg>
-<strong id="miti" lang="ne">नेपाली मिति</strong><span id="lunarNow" lang="ne"></span><span class="openLabel">पात्रो · Panchang →</span>
+<strong id="miti" lang="ne">नेपाली मिति</strong><span lang="ne"><span id="lunarNow"></span><span id="soon" aria-live="polite"></span></span><span class="openLabel">पात्रो · Panchang →</span>
 </button>
 </section>
 
@@ -231,6 +231,17 @@
 <div class="cities" aria-label="Panchang location" role="group">
 <button data-city="ktm">Kathmandu</button><button data-city="vri">Vrindavan</button>
 </div></div>
+<details id="reminders">
+<summary>✧ स्मरण · Festival reminders</summary>
+<p>Show today’s and tomorrow’s observances under the clock for <b id="reminderCity"></b>.</p>
+<label><input type="checkbox" value="ek">Ekadashi</label>
+<label><input type="checkbox" value="full">Purnima</label>
+<label><input type="checkbox" value="fest">Festivals</label>
+<p>For phone alerts, import the next 365 days into your calendar. Alerts are set for 8 AM local time the day before and on the day. Some calendars may ignore imported alerts.</p>
+<button id="exportDates">Download calendar (.ics)</button>
+<p id="exportStatus" role="status"></p>
+<p>Sunrise tithis can differ from fasting dates. Selected Nepal festivals cover BS 2083 only. Imported events won’t update when you change these settings.</p>
+</details>
 <div class="patroBody">
 <div class="monthView">
 <div class="monthNav"><button id="prevBs" aria-label="Previous month">‹</button>

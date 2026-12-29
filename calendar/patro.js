@@ -71,7 +71,74 @@
     return result;
   }
   let selected=today(),current=selected;
+  const options=[...document.querySelectorAll('#reminders input')];
+  const enabled=()=>options.filter(o=>o.checked).map(o=>o.value);
+  function occasion(day,types){
+    const result=[];
+    const lunar=panchang(day);
+    if(types.includes('ek')&&lunar.mark==='◇') result.push(lunar.paksha+' एकादशी');
+    if(types.includes('full')&&lunar.mark==='○') result.push('पूर्णिमा');
+    if(types.includes('fest')&&festivals[iso(day)]) result.push(festivals[iso(day)]);
+    return result.join(' · ');
+  }
+  function notices(){
+    const types=enabled();
+    $('#soon').textContent=['आज','भोलि'].map((label,i)=>{
+      const name=occasion(current+i,types);
+      return name?label+' · '+name:'';
+    }).filter(Boolean).join('  /  ');
+    $('#exportDates').disabled=!types.length;
+    $('#exportStatus').textContent='';
+    $('#reminderCity').textContent=cities[city].name;
+  }
+  const saved=read('holyDates',['ek','full','fest']);
+  options.forEach(o=>{
+    o.checked=saved.includes(o.value);
+    o.onchange=()=>{save('holyDates',enabled());notices()};
+  });
+  // Fold iCalendar lines by UTF-8 octets, keeping Devanagari characters intact.
+  function fold(line){
+    const encoder=new TextEncoder();
+    let size=0,out='';
+    for(const ch of line){
+      const bytes=encoder.encode(ch).length;
+      if(size+bytes>75){out+='\r\n ';size=1}
+      size+=bytes;
+      out+=ch;
+    }
+    return out;
+  }
+  $('#exportDates').onclick=()=>{
+    const types=enabled(),first=today();
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Radha Smaran//Patro//NE','CALSCALE:GREGORIAN'];
+    let count=0;
+    for(let day=first;day<first+365;day++){
+      const title=occasion(day,types);
+      if(!title) continue;
+      const date=iso(day).replaceAll('-','');
+      lines.push('BEGIN:VEVENT','UID:'+city+'-'+date+'@rink088.github.io','DTSTAMP:'+stamp,
+        'DTSTART:'+date+'T080000','DTEND:'+date+'T081500','TRANSP:TRANSPARENT',
+        'SUMMARY:'+title+' · Radha Smaran','DESCRIPTION:'+cities[city].name+' · Sunrise tithi or selected Nepal festival. Check local fasting dates.');
+      for(const [when,label] of [['-P1D','भोलि'],['PT0S','आज']]){
+        lines.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:'+when,'DESCRIPTION:'+label+' · '+title,'END:VALARM');
+      }
+      lines.push('END:VEVENT');
+      count++;
+    }
+    if(!count){$('#exportStatus').textContent='No selected dates in the next 365 days.';return}
+    lines.push('END:VCALENDAR','');
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([lines.map(fold).join('\r\n')],{type:'text/calendar;charset=utf-8'}));
+    link.download='Radha-Smaran-'+city+'-'+iso(first)+'.ics';
+    $('#reminders').append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+    $('#exportStatus').textContent=count+' dates prepared. Import the .ics file once into your calendar and check both alerts.';
+  };
   function summary(){
+    notices();
     const bs=miti(current);
     $('#miti').textContent=bs?bs.text:'नेपाली पात्रो';
     const info=panchang(current);
