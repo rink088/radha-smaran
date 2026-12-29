@@ -1,6 +1,6 @@
 // Bump the cache version when releasing updated site files.
 const prefix='radha-smaran-offline-';
-const version=prefix+'1';
+const version=prefix+'2';
 const files=[
   'index.html','about.html','style.css','refine.css','app.js','meditation.js','wisdom.js','mantras.js','install.js',
   'manifest.webmanifest','lotus-180.png','lotus-192.png','lotus-512.png','lotus.svg',
@@ -17,7 +17,7 @@ async function prepare(){
   if(missing.length) await cache.addAll(missing.map(url=>new Request(url,{cache:'reload'})));
   return true;
 }
-self.addEventListener('install',e=>e.waitUntil(prepare()));
+self.addEventListener('install',e=>e.waitUntil(prepare().then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const key of await caches.keys()) if(key.startsWith(prefix)&&key!==version) await caches.delete(key);
   await self.clients.claim();

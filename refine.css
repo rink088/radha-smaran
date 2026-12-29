@@ -177,3 +177,18 @@ footer{border-top:1px solid #e6cead}
 #installSteps{text-align:left}
 #installGuide{max-height:90dvh}
 @media(display-mode:standalone){footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}}
+
+/* Repeated taps are individual chants. Keep scrolling and pinch zoom available. */
+#japa button,#japa .tally{
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+#japa #mantra{font-size:16px}
+#count{font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+  #japa:not(.reading){padding:32px 18px}
+  #japa:not(.reading) h2{font-size:24px;line-height:1.5}
+  #japa:not(.reading) #count{font-size:32px}
+}
