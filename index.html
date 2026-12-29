@@ -17,6 +17,13 @@
 <script defer src="app.js?v=reflections"></script>
 <link rel="stylesheet" href="refine.css">
 <script defer src="meditation.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="lotus-180.png">
+<link rel="icon" type="image/png" href="lotus-192.png">
+<meta name="apple-mobile-web-app-title" content="Radha Smaran">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script defer src="install.js"></script>
 </head>
 <body id="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lotus" viewBox="0 0 48 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 34Q10 21 24 3Q38 21 24 34ZM24 34Q6 32 8 10Q15 12 18 18M24 34Q42 32 40 10Q33 12 30 18M8 21L1 19Q6 39 24 34Q42 39 47 19L40 21"/></g></symbol></svg>
@@ -78,6 +85,10 @@
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19Q7 15 11 7C14 1 20 3 20 7L23 9L19 10Q17 21 2 19ZM7 17Q12 17 14 11M12 18L13 21M17 7h.2"/></svg><span>Birds</span></button>
 <button class="sound river" title="River sounds" aria-label="River sounds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg><span>River</span></button>
 </div></section>
+<div class="install-row" id="install" hidden>
+<button id="installHelp" type="button" data-open="installGuide"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Install app</span></button>
+<span id="offlineState" role="status">Preparing offline access…</span>
+</div>
 <section id="wisdom">
 <div class="label">Daily Wisdom</div>
 <div class="verse"><button aria-label="Previous teaching">‹</button><div class="teaching" aria-live="polite" aria-atomic="true">
@@ -205,6 +216,20 @@
 <p>Artwork, instrumental dhuns and bird ambience were created with AI.</p>
 <div><a href="about.html#credits">Copyright &amp; credits</a><a href="about.html#privacy">Privacy</a><a href="about.html#terms">Terms of use</a><a href="about.html#requests">Request a correction or removal</a></div>
 </div>
+<dialog id="installGuide" aria-labelledby="installTitle">
+<button class="close" aria-label="Close">×</button>
+<img src="lotus-180.png" width="72" height="72" alt="">
+<h2 id="installTitle">Radha Smaran</h2>
+<p id="offlineDetail" role="status"></p>
+<button class="primary" id="installNow" hidden>Install Radha Smaran</button>
+<button class="write" id="retryOffline" hidden>Retry download</button>
+<div id="installSteps">
+<p><strong>iPhone or iPad</strong><br>Open in Safari. Tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</p>
+<p><strong>Android</strong><br>Open in Chrome. Tap ⋮ and choose Install app or Add to Home screen, then Install.</p>
+<p>Open the new icon once while online. Wait for “Ready offline” in the app before disconnecting.</p>
+</div>
+<small>Journal entries and counts are stored locally. They may be separate from your browser’s data. Sharing and external websites need a connection.</small>
+</dialog>
 <dialog id="meditation" aria-labelledby="medTitle">
   <button class="close" aria-label="Exit meditation">×</button>
   <div class="sanctuary">
