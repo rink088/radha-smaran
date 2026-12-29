@@ -44,30 +44,139 @@ function save(key,value){
   catch{return false}
 }
 const mantra = $('#mantra');
+const own = read('ownMantras',[]);
+practices.push(...own);
+const shelf = $('#shelf');
+const category = $('#category');
+const search = $('#findMantra');
+function registerPractice([group,id,name]){
+  mantra.add(new Option(name,id));
+  if(!Array.from(category.options).some(o=>o.value===group)) category.add(new Option(group,group));
+}
+practices.forEach(registerPractice);
 mantra.value = read('mantra','count');
+if(!mantra.value) mantra.value='count';
 let count;
+function displayCount(){
+  const long = !!hymns[mantra.value];
+  $('#count').textContent=long?'Complete recitation':(count ? (count-1)%108+1 : 0)+' / 108';
+  $('#round').textContent=long?'Recitations · '+count:'Completed rounds · '+Math.floor(count/108);
+  $('#undo').disabled=!count;
+}
 function loadJapa(){
-  const radha = mantra.value === 'radhaCount';
-  $('#japa h2').textContent = radha ? 'राधा राधा' : 'राधा कृष्ण';
-  $('#chant').textContent = radha ? 'Radha Radha' : 'Radha Krishna';
-  count = read(mantra.value,0);
+  const [,id,name,dev,latin]=practices.find(row=>row[1]===mantra.value);
+  const verses=hymns[id];
+  $('#japa').classList.toggle('reading',!!verses);
+  $('#japa h2').textContent=dev;
+  $('#chant').textContent=latin;
+  $('#hint').textContent=verses?'Count once after reading the entire prayer.':'Tap once for each repetition.';
+  const reader=$('#verses');
+  reader.replaceChildren();
+  if(verses){
+    verses.forEach(([original,roman],i)=>{
+      const block=document.createElement('div');
+      const number=document.createElement('small');
+      number.textContent=id==='tandav'?i+1:i<2?'Opening doha '+(i+1):i===42?'Closing doha':i-1;
+      const verse=document.createElement('div');
+      verse.lang=id==='tandav'?'sa':'hi';
+      verse.textContent=original;
+      const guide=document.createElement('p');
+      guide.textContent=roman;
+      block.append(number,verse,guide);
+      reader.append(block);
+    });
+    const link=document.createElement('a');
+    link.href=id==='tandav'?'https://sa.wikisource.org/wiki/शिवताण्डवस्तोत्र':'https://sanskritdocuments.org/doc_z_otherlang_hindi/chaalisa.html';
+    link.textContent=id==='tandav'?'Sanskrit Wikisource · 16 verses ↗':'Tulsidas · Sanskrit Documents ↗';
+    link.target='_blank';
+    link.rel='noopener';
+    reader.append(link);
+    if(id==='tandav'){
+      const credit=document.createElement('small');
+      credit.innerHTML='Text and transliteration adapted from Wikisource contributors · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
+      reader.append(credit);
+    }
+  }
+  $('#japa').scrollTop=0;
+  count=read(id,0);
   displayCount();
 }
-mantra.onchange = () => {
+mantra.onchange=()=>{
   save('mantra',mantra.value);
   loadJapa();
 };
-function displayCount(){
-  $('#count').textContent=(count ? (count-1)%108+1 : 0)+' / 108';
-  $('#round').textContent='Completed rounds · '+Math.floor(count/108);
+function openPractice(id){
+  mantra.value=id;
+  mantra.onchange();
+  $('#japa').showModal();
 }
-loadJapa();
-$('#count').onclick=()=>{count++;save(mantra.value,count);displayCount()};
-$('#reset').onclick=()=>{
-  if(count && confirm('Reset your chant count and completed rounds?')){
-    count=0;save(mantra.value,0);displayCount();
-  }
+function setCount(value){
+  count=value;
+  save(mantra.value,count);
+  displayCount();
+}
+$('#count').onclick=()=>{
+  setCount(count+1);
+  if(hymns[mantra.value]) $('#japa').scrollTop=0;
 };
+$('#undo').onclick=()=>setCount(Math.max(0,count-1));
+$('#reset').onclick=()=>{
+  if(count && confirm('Reset the count for this practice?')) setCount(0);
+};
+loadJapa();
+const aliases={vallabh:'rada ballav radha ballabh radha vallabh',tandav:'shiv tandav shiva tandab shiv tandab shiv tandava शिवताण्डव शिव तांडव',chalisa:'hanuman chalisha हनुमानचालीसा'};
+function showLibrary(){
+  const query=search.value.trim().toLowerCase();
+  const results=practices.filter(row=>(!category.value||row[0]===category.value)&&
+    (row.join(' ')+' '+(aliases[row[1]]||'')).toLowerCase().includes(query));
+  shelf.replaceChildren();
+  const expanded=$('#allPractices').getAttribute('aria-expanded')==='true';
+  $('#allPractices').hidden=results.length<=6;
+  $('#allPractices').textContent=expanded?'Show fewer':'Show all '+results.length+' practices';
+  for(const [group,id,name,dev] of results.slice(0,expanded?results.length:6)){
+    const item=document.createElement('button');
+    const title=document.createElement('strong');
+    title.lang='hi';
+    title.textContent=dev.split('\n')[0];
+    const subtitle=document.createElement('span');
+    subtitle.textContent=name;
+    const action=document.createElement('small');
+    action.textContent=hymns[id]?'Read & count →':'Begin japa →';
+    item.append(title,subtitle,action);
+    item.onclick=()=>openPractice(id);
+    shelf.append(item);
+  }
+  if(!results.length) shelf.textContent='No matches. Try another spelling or add your own mantra.';
+}
+search.oninput=category.onchange=showLibrary;
+$('#allPractices').onclick=event=>{
+  const button=event.currentTarget;
+  const wasOpen=button.getAttribute('aria-expanded')==='true';
+  button.setAttribute('aria-expanded',String(!wasOpen));
+  showLibrary();
+  if(wasOpen) $('#mantras').scrollIntoView();
+};
+$('#customPractice').onsubmit=event=>{
+  event.preventDefault();
+  const phrase=$('#phrase').value.trim();
+  const name=$('#practiceName').value.trim();
+  if(!phrase || !name) return;
+  const row=['My mantras','own-'+Date.now(),name,phrase,$('#pronunciation').value.trim()];
+  if(!save('ownMantras',[...own,row])){
+    $('#customError').textContent='Unable to save in this browser.';
+    return;
+  }
+  own.push(row);
+  practices.push(row);
+  registerPractice(row);
+  category.value=row[0];
+  search.value='';
+  event.target.reset();
+  $('#customBox').open=false;
+  showLibrary();
+  openPractice(row[1]);
+};
+showLibrary();
 const entries=read('journal',[]);
 function render(){
   $('#entries').replaceChildren();
@@ -80,17 +189,17 @@ function render(){
   }
 }
 render();
-$('form').onsubmit=event=>{
+$('#journal form').onsubmit=event=>{
   event.preventDefault();
-  const text=$('textarea').value.trim();
-  if(!text){$('textarea').focus();return}
+  const text=$('#journal textarea').value.trim();
+  if(!text){$('#journal textarea').focus();return}
   entries.unshift({text,date:new Date().toLocaleString()});
   if(!save('journal',entries)){
     entries.shift();
     $('#status').textContent='Unable to save. Copy your reflection before leaving.';
     return;
   }
-  $('textarea').value='';
+  $('#journal textarea').value='';
   $('#status').textContent='Saved in this browser.';
   render();
 };
@@ -196,7 +305,7 @@ document.addEventListener('keydown',event=>{
 });
 function highlightSection(){
   let active='#home';
-  for(const id of ['#music','#wisdom','#guruji']){
+  for(const id of ['#music','#wisdom','#mantras','#guruji']){
     if($(id).getBoundingClientRect().top <= 115) active=id;
   }
   for(const link of navigation.querySelectorAll('a')){

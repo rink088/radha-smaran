@@ -237,3 +237,36 @@ summary{cursor:pointer;padding:6px}
   .greeting{animation:none}
   .petals{display:none}
 }
+
+#mantras{padding:58px 6%;text-align:center;background:#f9efe3}
+#mantras .label{font:19px Georgia;letter-spacing:0}
+#mantras h2{font-size:clamp(34px,4vw,58px);margin-bottom:28px}
+.filters,#customPractice{display:flex;gap:12px;max-width:680px;margin:auto}
+#mantras input,#mantras textarea{font:16px Georgia;background:var(--paper);border:1px solid #dec6ad;border-radius:20px;padding:13px 18px;min-width:0;flex:1}
+#shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px auto;max-width:1120px}
+#shelf button{background:var(--paper);border-radius:18px;border:1px solid #ead8c0;padding:24px 14px}
+#shelf button:hover{box-shadow:0 6px 16px #80401a14;border-color:#c79878}
+#shelf strong,#shelf span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shelf strong{font:24px/1.7 Georgia;color:var(--rose)}
+#shelf small{margin:16px 0 0;color:#885d27;font:14px Arial}
+#customBox{margin:24px auto 0;color:var(--rose)}
+#customPractice{flex-direction:column;margin-top:18px}
+#customPractice .primary{margin:4px auto}
+#mantra{max-width:100%}
+#japa{overflow-wrap:anywhere;max-height:90dvh}
+#japa h2,#chant,#verses{white-space:pre-line}
+#japa h2{font-size:28px;line-height:1.55}
+#japa.reading{width:min(94%,750px);padding:20px clamp(14px,4vw,48px) 0}
+#japa.reading .close{position:sticky;top:0;float:right;background:var(--paper);right:0}
+#japa.reading>svg{margin-left:42px}
+#verses>div{border-top:1px solid #ead8c0;padding:20px 0;font:clamp(18px,2vw,25px)/1.75 Georgia}
+#verses small{margin:10px 0;font-size:15px}
+#verses p{margin:8px 0;font:italic 17px/1.5 Georgia}
+#verses a{color:var(--rose);text-decoration:underline}
+#japa.reading #count{height:auto;width:auto;font:17px Georgia;border-radius:30px;padding:14px 24px}
+#japa.reading .tally{padding:26px 0 38px}
+#undo{margin-right:26px}
+#undo:disabled{opacity:.45;cursor:default}
+@media(min-width:851px){nav{gap:clamp(10px,1.5vw,30px)}}
+@media(max-width:850px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.filters{flex-direction:column}#shelf{gap:8px}#shelf button{padding:13px 6px}#shelf strong{font-size:18px}#shelf span{font-size:14px;white-space:normal;overflow-wrap:anywhere}#shelf small{font-size:12px}#mantras{padding:36px 4%}}
