@@ -384,7 +384,9 @@ function configureClock(){
   clockTime=new Intl.DateTimeFormat('en-GB',{timeZone,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'});
   clockDate=new Intl.DateTimeFormat('en-GB',{timeZone,weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('#zone').textContent=localClock?'My local time':'Vrindavan · IST';
-  $('#zoneSwitch').textContent=localClock?'Show Vrindavan time':'Show my local time';
+  const action=localClock?'Show Vrindavan time':'Show my local time';
+  $('#zoneSwitch').title=action;
+  $('#zoneSwitch').setAttribute('aria-label',action);
   updateClock();
 }
 function updateClock(){
@@ -395,6 +397,7 @@ function updateClock(){
   $('#digital').dateTime=now.toISOString();
   $('#digital').textContent=(h%12||12)+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+(h<12?' AM':' PM');
   $('#calendar').textContent=clockDate.format(now);
+  $('#zoneSwitch').setAttribute('aria-label', $('#zone').textContent+' '+$('#digital').textContent+' '+$('#calendar').textContent+'. '+$('#zoneSwitch').title);
 }
 $('#zoneSwitch').onclick=()=>{
   localClock=!localClock;
@@ -467,3 +470,11 @@ welcome.addEventListener('animationend',event=>{
   if(event.animationName==='welcomeAway') closeWelcome();
 });
 setTimeout(closeWelcome,4500);
+
+$('.grove').onclick=event=>{
+  const expanded=$('#clock').classList.toggle('expanded');
+  const button=event.currentTarget;
+  button.setAttribute('aria-expanded',String(expanded));
+  button.title=expanded?'Collapse illustrated clock':'Expand illustrated clock';
+  button.setAttribute('aria-label',button.title);
+};
