@@ -3,12 +3,16 @@ let index, lastDay, midnightTimer;
 function showThought(step){
   index = (index + step + thoughts.length) % thoughts.length;
   const [source,hindi,english] = thoughts[index];
-  $('.wisdom-kind').textContent = 'भावार्थ · Reflection';
+  $('.wisdom-kind').textContent = say('Reflection','भावार्थ','भावार्थ');
   $('.attribution').textContent = 'Inspired by Shri Premanand Ji Maharaj';
   $('.source').textContent = 'Related teaching ↗';
   $('.today').hidden = index === lastDay % thoughts.length;
-  $('.teaching [lang="hi"]').textContent = hindi;
-  $('.teaching [lang="en"]').textContent = english;
+  const first=$('.teaching blockquote span');
+  first.lang=uiLang==='ne'?'ne':'hi';
+  first.textContent=uiLang==='ne'?neThoughts[index]:hindi;
+  const second=$('.teaching blockquote span+span');
+  second.textContent=english;
+  second.hidden=uiLang!=='en';
   $('.source').href = 'https://bhajanmarg.com/' + readings[source];
 }
 function refreshWisdom(){
@@ -20,6 +24,7 @@ function refreshWisdom(){
     lastDay = day;
     index = day % thoughts.length;
     showThought(0);
+    window.dispatchEvent(new Event('newDay'));
   }
   clearTimeout(midnightTimer);
   midnightTimer = setTimeout(refreshWisdom,new Date(year,month,date+1) - now + 50);
@@ -72,6 +77,7 @@ function loadJapa(){
   $('#hint').textContent=verses?'Count once after reading the entire prayer.':'Tap once for each repetition.';
   const reader=$('#verses');
   reader.replaceChildren();
+  $("#meaning").textContent=shortMeaning(id);
   if(verses){
     verses.forEach(([original,roman],i)=>{
       const block=document.createElement('div');
@@ -83,6 +89,10 @@ function loadJapa(){
       const guide=document.createElement('p');
       guide.textContent=roman;
       block.append(number,verse,guide);
+      const note=document.createElement("details");
+      const title=document.createElement("summary");
+      title.textContent=say("Meaning","भावार्थ","भावार्थ");
+      note.append(title,prayerNotes[id][i]);block.append(note);
       reader.append(block);
     });
     const link=document.createElement('a');
@@ -122,7 +132,7 @@ $('#count').onclick=()=>{
 };
 $('#undo').onclick=()=>setCount(Math.max(0,count-1));
 $('#reset').onclick=()=>{
-  if(count && confirm('Reset the count for this practice?')) setCount(0,false);
+  if(count && confirm(localText('Reset the count for this practice?'))) setCount(0,false);
 };
 loadJapa();
 const aliases={vallabh:'rada ballav radha ballabh radha vallabh',tandav:'shiv tandav shiva tandab shiv tandab shiv tandava शिवताण्डव शिव तांडव',chalisa:'hanuman chalisha हनुमानचालीसा'};
@@ -256,14 +266,14 @@ volume.oninput = () => {
 };
 function updateMusicButton(){
   musicButton.querySelector('span').textContent = flute.paused ? '▶' : 'Ⅱ';
-  musicButton.title = (flute.paused ? 'Play ' : 'Pause ') + track.selectedOptions[0].text;
+  musicButton.title = (flute.paused ? say('Play ','चलाएँ ','बजाउनुहोस् ') : localText('Pause')+' ') + localText(track.selectedOptions[0].text);
   musicButton.setAttribute('aria-label', musicButton.title);
 }
 flute.onplay = flute.onpause = updateMusicButton;
 musicButton.onclick = async () => {
   if (!flute.paused) return flute.pause();
   try { await flute.play(); }
-  catch { updateMusicButton(); alert('Unable to play this track. Please check the audio file.'); }
+  catch { updateMusicButton(); alert(localText('Unable to play this track. Please check the audio file.')); }
 };
 
 updateMusicButton();
@@ -329,7 +339,7 @@ async function copyShareText(button,text){
     button.disabled=true;
     setTimeout(()=>{button.textContent=label;button.disabled=false},1800);
   }catch{
-    window.prompt('Select and copy this text',text);
+    window.prompt(localText('Select and copy this text'),text);
   }
 }
 $('#copyLink').onclick=()=>copyShareText($('#copyLink'),publicLink);
@@ -354,7 +364,7 @@ let clockTime,clockDate;
 function configureClock(){
   const timeZone={vri:'Asia/Kolkata',ktm:'Asia/Kathmandu'}[clockMode];
   clockTime=new Intl.DateTimeFormat('en-GB',{timeZone,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  clockDate=new Intl.DateTimeFormat('en-GB',{timeZone,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  clockDate=new Intl.DateTimeFormat(uiLang==='en'?'en-GB':uiLang,{timeZone,weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('#zone').textContent={local:'My local time',vri:'Vrindavan · IST',ktm:'Kathmandu · NPT'}[clockMode];
   const action={local:'Show Vrindavan time',vri:'Show Kathmandu time',ktm:'Show my local time'}[clockMode];
   $('#zoneSwitch').title=action;
@@ -368,7 +378,7 @@ function updateClock(){
   for(const [id,angle] of Object.entries(angles)) $('#'+id).setAttribute('transform','rotate('+angle+')');
   $('#digital').dateTime=now.toISOString();
   $('#digital').textContent=(h%12||12)+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+(h<12?' AM':' PM');
-  $('#calendar').textContent=clockDate.format(now);
+  $('#calendar').textContent=uiLang==='ne'?neDate(now,clockDate.resolvedOptions().timeZone,'full'):clockDate.format(now);
   $('#zoneSwitch').setAttribute('aria-label', $('#zone').textContent+' '+$('#digital').textContent+' '+$('#calendar').textContent+'. '+$('#zoneSwitch').title);
 }
 $('#zoneSwitch').onclick=()=>{
@@ -453,24 +463,30 @@ $('.grove').onclick=event=>{
 
 const biographyButtons=document.querySelectorAll('.lifeLanguages button');
 function setBiography(language){
+  renderLife(language);
   const hindi=language==='hi';
-  $('#lifeHindi').hidden=!hindi;
-  $('#lifeEnglish').hidden=hindi;
+  $('#lifeHindi').hidden=false;
+  $('#lifeEnglish').hidden=true;
   biographyButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.lang===language)));
   for(const id of ['#lifeTitle','#lifeLabel','#lifeCaption']) $(id).lang=language;
+  if(language==='ne'){
+    $('#lifeTitle').textContent='श्री हित प्रेमानन्द गोविन्द शरणजी महाराज';
+    $('#lifeLabel').textContent='जीवन परिचय';
+    $('#lifeCaption').textContent='वृन्दावनमा सद्गुरु श्री हित गौराङ्गी शरणजी महाराज (बायाँ) र प्रेमानन्दजी महाराज (दायाँ)।';return;
+  }
   $('#lifeTitle').textContent=hindi?'श्री हित प्रेमानंद गोविंद शरण जी महाराज':'Shri Premanand Ji Maharaj';
   $('#lifeLabel').textContent=hindi?'जीवन परिचय':'A life of devotion';
   $('#lifeCaption').textContent=hindi?'वृंदावन में अपने सद्गुरु श्री हित गौरांगी शरण जी महाराज (बाएँ) के साथ प्रेमानंद जी महाराज (दाएँ)।':'Guruji (right) with his teacher, Shri Hit Gaurangi Sharan Ji Maharaj (left), in Vrindavan.';
 }
 biographyButtons.forEach(button=>button.onclick=()=>{
   setBiography(button.lang);
-  save('bioLanguage',button.lang);
+  labelChapters();
 });
-setBiography(read('bioLanguage','hi'));
+setBiography(uiLang);
 const chapters=[...document.querySelectorAll('#lifeHindi details')];
 const allOpen=()=>chapters.every(chapter=>chapter.open);
 function labelChapters(){
-  $('#chapters').textContent=allOpen()?'सभी अध्याय बंद करें':'सभी अध्याय खोलें';
+  $('#chapters').textContent=({en:['Open all chapters','Close all chapters'],ne:['सबै अध्याय खोल्नुहोस्','सबै अध्याय बन्द गर्नुहोस्'],hi:['सभी अध्याय खोलें','सभी अध्याय बंद करें']})[$('#lifeHindi').lang][Number(allOpen())];
 }
 chapters.forEach(chapter=>chapter.addEventListener('toggle',labelChapters));
 $('#chapters').onclick=()=>{
@@ -478,3 +494,4 @@ $('#chapters').onclick=()=>{
   chapters.forEach(chapter=>chapter.open=open);
   labelChapters();
 };
+labelChapters();

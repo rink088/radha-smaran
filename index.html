@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="description" content="A quiet place for Radha Krishna devotion with daily Hindi and English reflections, dhuns, mantra counting and a personal journal.">
+<meta name="description" content="A quiet place for Radha Krishna devotion with daily Hindi, Nepali and English reflections, dhuns, mantra counting and a personal journal.">
 <meta name="theme-color" content="#fffbf3">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -14,7 +14,10 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="wisdom.js?v=reflections"></script>
 <script defer src="mantras.js"></script>
-<script defer src="app.js?v=2.0"></script>
+<script defer src="languages.js"></script>
+<script defer src="nepali.js"></script>
+<script defer src="prayer-notes.js"></script><script defer src="biography.js"></script>
+<script defer src="app.js?v=3"></script>
 <link rel="stylesheet" href="refine.css?v=2">
 <script defer src="meditation.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -30,6 +33,7 @@
 <script defer src="calendar/patro.js?v=2.0"></script>
 <link rel="stylesheet" href="sanctuary.css">
 <script defer src="sanctuary.js"></script>
+<script defer src="localize.js"></script>
 </head>
 <body id="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lotus" viewBox="0 0 48 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 34Q10 21 24 3Q38 21 24 34ZM24 34Q6 32 8 10Q15 12 18 18M24 34Q42 32 40 10Q33 12 30 18M8 21L1 19Q6 39 24 34Q42 39 47 19L40 21"/></g></symbol></svg>
@@ -44,10 +48,10 @@
 <header>
 <a class="brand" href="#home"><svg><use href="#lotus"/></svg><div>Radha Smaran<small lang="ne">राधा स्मरण</small></div></a>
 <nav id="navigation" aria-label="Main">
-<a href="#home"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg><span>Home</span></a><a href="#bhakti"><svg aria-hidden="true"><use href="#lotus"/></svg><span>Bhakti</span></a><a href="#jap"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="10" r="8" stroke-width="3" stroke-dasharray=".15 3.72"/><path d="M12 18v4m0-3-2 3m2-3 2 3"/></svg><span>Jap</span></a><a href="#patro"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></svg><span>Patro</span></a><a href="#journey"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>My Journey</span></a></nav><div class="utilities"><button id="night" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4"/></svg></button><a href="#reminders" aria-label="Festival reminders" title="Festival reminders"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4ZM10 20a2.2 2.2 0 0 0 4 0M12 2V3"/></svg></a><button class="share" data-open="sharing" aria-label="Share Radha Smaran" title="Share Radha Smaran"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><button class="journal" aria-label="My Journal" data-open="journal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg><span>My Journal</span></button></div></header>
+<a href="#home"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg><span>Home</span></a><a href="#bhakti"><svg aria-hidden="true"><use href="#lotus"/></svg><span>Bhakti</span></a><a href="#jap"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="10" r="8" stroke-width="3" stroke-dasharray=".15 3.72"/><path d="M12 18v4m0-3-2 3m2-3 2 3"/></svg><span>Jap</span></a><a href="#patro"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></svg><span>Patro</span></a><a href="#journey"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>My Journey</span></a></nav><div class="utilities"><select id="quickLang" aria-label="Language · भाषा"><option value="en">EN</option><option value="hi">हिंदी</option><option value="ne">नेपाली</option></select><button id="night" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4"/></svg></button><a href="#reminders" aria-label="Festival reminders" title="Festival reminders"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4ZM10 20a2.2 2.2 0 0 0 4 0M12 2V3"/></svg></a><button class="share" data-open="sharing" aria-label="Share Radha Smaran" title="Share Radha Smaran"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><button class="journal" aria-label="My Journal" data-open="journal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg><span>My Journal</span></button></div></header>
 <main>
 <div id="landing"><section class="hero"><div aria-hidden="true" class="lamps"><i></i><i></i><i></i></div>
-<img src="vrindavan.png" alt="Radha resting beside Krishna as he plays his flute by the river in Vrindavan">
+<div class="scene" role="img"></div><img src="vrindavan.png" alt="Radha resting beside Krishna as he plays his flute by the river in Vrindavan">
 <button class="darshan" data-open="darshan"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>Daily Darshan</span></button>
 <div class="intro">
 <div class="salute"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4"/></svg><span id="greet"></span></div>
@@ -113,7 +117,8 @@
 <h2 id="lifeTitle" lang="hi">श्री हित प्रेमानंद गोविंद शरण जी महाराज</h2>
 <div class="lifeLanguages" role="group" aria-label="Biography language">
 <button lang="hi" aria-pressed="true" aria-controls="lifeHindi">हिन्दी</button>
-<button lang="en" aria-pressed="false" aria-controls="lifeEnglish">English summary</button>
+<button lang="ne" aria-pressed="false" aria-controls="lifeHindi">नेपाली</button>
+<button lang="en" aria-pressed="false" aria-controls="lifeHindi">English</button>
 </div>
 <div class="journey">
 <figure>
@@ -283,7 +288,7 @@
 <div><a href="about.html#credits">Copyright &amp; credits</a><a href="about.html#privacy">Privacy</a><a href="about.html#terms">Terms of use</a><a href="about.html#requests">Request a correction or removal</a></div>
 </div>
 <dialog id="darshan" aria-labelledby="darshanTitle"><button class="close" aria-label="Close darshan">×</button>
-<img src="vrindavan.png" alt="Radha and Krishna by the Yamuna">
+<div id="painting" role="img"></div>
 <div id="darshanTitle" class="label">Daily Darshan</div>
 <p id="offering"></p><button id="shareBlessing" class="write">Share blessing</button><span role="status" id="sent"></span>
 </dialog>
@@ -345,7 +350,7 @@
 <svg><use href="#lotus"/></svg><h2 lang="hi">राधा कृष्ण</h2>
 <select id="mantra" aria-label="Japa mantra"></select>
 <p><span id="chant"></span><br><span id="hint"></span></p>
-<div id="verses"></div>
+<p id="meaning"></p><div id="verses"></div>
 <div class="tally"><button id="count"></button><p id="round" aria-live="polite"></p>
 <button class="write" id="undo">Undo one</button> <button class="write" id="reset">Reset count</button></div></dialog>
 <dialog id="journal" aria-label="My Journal"><button class="close" aria-label="Close">×</button>

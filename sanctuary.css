@@ -268,3 +268,52 @@ header .utilities{gap:6px}
 #navigation a,.actions button,.links>*,.teacher,#openPatro{transition:color .2s,transform .2s,box-shadow .2s}
 .teacher:hover,#openPatro:hover{box-shadow:0 8px 20px #67352114;transform:translateY(-2px)}
 }
+#painting{aspect-ratio:1;width:min(100%,58dvh,540px);background-repeat:no-repeat;margin:0 auto 20px}
+#darshan{width:min(94%,620px)}
+.darshan:before{content:'';width:30px;height:30px;flex:none;border-radius:50%;background:var(--art) var(--pos)/var(--size);outline:1px solid #af804d}
+.darshan{padding:6px 13px 6px 6px}
+.darshan svg{display:none}
+#quickLang{font:500 14px var(--ui);padding:6px 4px;border-radius:16px;background:var(--surface);color:var(--ink);border:1px solid var(--edge);width:68px}
+.teaching [lang=ne]{display:block;font:400 20px/1.7 var(--ui);color:var(--rose)}
+#lifeHindi:lang(en){font-family:var(--ui)}
+#lifeHindi:lang(en) p,#lifeHindi:lang(ne) p{font:400 17px/1.8 var(--ui)}
+html:not(:lang(en)) :is(.label,.salute,#zone,.teacher small,.openLabel,.record small){letter-spacing:0}
+html:not(:lang(en)) :is(.teacher,.links>*,h2,#shelf span,.verse){line-height:1.5}
+html:not(:lang(en)) h1{font:500 clamp(54px,5.3vw,90px)/1.35 var(--ui);letter-spacing:0}
+html:not(:lang(en)) h1 em{font-style:normal}
+html:not(:lang(en)) .intro p{font-size:18px}
+@media(max-width:1100px){header .utilities .journal{display:none}}
+@media(max-width:700px){
+#quickLang{width:57px;font-size:12px}
+.darshan:before{width:23px;height:23px}
+.darshan{left:10px;right:auto;top:10px}
+html:not(:lang(en)) h1{font-size:38px}
+html:not(:lang(en)) .intro p{font-size:14px}
+.teaching [lang=ne]{font-size:17px}
+html:not(:lang(en)) .teacher{font-size:16px}
+html:not(:lang(en)) #navigation a{font-size:12px}
+html:not(:lang(en)) .actions button{font-size:14px}
+html:not(:lang(en)) .durations button{padding:10px 7px}
+}
+@media(max-width:390px){header .utilities{gap:3px}header .utilities :is(button,a){width:31px;height:31px}header .brand{font-size:19px}}
+html:not(:lang(en)) .brand small{display:none}
+html:not(:lang(en)) #darshan p{font:500 20px/1.6 var(--ui)}
+.scene{position:absolute;z-index:-2;right:0;top:-4%;width:56%;aspect-ratio:1;background-size:300% 200%;mask-image:linear-gradient(to right,transparent,#000 22%)}
+.hero:has(.scene:not([hidden])){background:linear-gradient(115deg,#fff1d9,#f8dbbb)}
+.dark .hero:has(.scene:not([hidden])){background:#243339}
+@media(max-width:700px){
+.scene{position:relative;top:0;width:100%;mask-image:none;aspect-ratio:1}
+.hero:has(.scene:not([hidden])) .scene{margin-bottom:-30vw}
+.hero:has(.scene:not([hidden])):after{background:linear-gradient(transparent 50vw,#fff0d9 63vw)}
+.dark .hero:has(.scene:not([hidden])):after{background:linear-gradient(transparent 48vw,#243339 63vw)}
+}
+#verses details{font:16px/1.7 var(--ui);color:var(--ink)}
+#verses summary{cursor:pointer;color:var(--rose)}
+#meaning{font:15px/1.6 var(--ui);color:var(--leaf)}
+#meaning:empty{display:none}
+#darshan .close{z-index:2;right:8px;top:8px}
+html:lang(en) .teaching blockquote{display:flex;flex-direction:column-reverse;gap:8px}
+html:lang(en) .teaching [lang=hi]{font-size:16px}
+html:lang(en) .teaching [lang=en]{color:var(--rose);margin:0;font-size:clamp(21px,1.8vw,28px)}
+html:not(:lang(en)) #weekLog div{min-width:0;font-size:11px}
+@media(max-width:370px){html:not(:lang(en)) .links>*{padding:9px;font-size:14px}}

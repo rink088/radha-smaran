@@ -20,9 +20,28 @@
     '2026-12-24':'योमरी पुन्हि','2026-12-30':'तमु ल्होसार','2027-01-15':'माघे सङ्क्रान्ति',
     '2027-02-11':'सरस्वती पूजा','2027-03-06':'महाशिवरात्रि','2027-03-21':'फागु पूर्णिमा'
   };
-  const digits=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+  const roman=new Map();
+  function terms(words,latin){
+    const values=latin.split(' ');
+    words.forEach((word,i)=>roman.set(word,values[i]));
+  }
+  terms(months,'Baisakh Jestha Asar Shrawan Bhadra Ashwin Kartik Mangsir Poush Magh Falgun Chaitra');
+  terms(weekdays,'Sunday Monday Tuesday Wednesday Thursday Friday Saturday');
+  terms(names,'Pratipada Dwitiya Tritiya Chaturthi Panchami Shashthi Saptami Ashtami Navami Dashami Ekadashi Dwadashi Trayodashi Chaturdashi');
+  terms(stars,'Ashwini Bharani Krittika Rohini Mrigashira Ardra Punarvasu Pushya Ashlesha Magha Purva-Phalguni Uttara-Phalguni Hasta Chitra Swati Vishakha Anuradha Jyeshtha Mula Purva-Ashadha Uttara-Ashadha Shravana Dhanishta Shatabhisha Purva-Bhadrapada Uttara-Bhadrapada Revati');
+  terms(yogas,'Vishkambha Priti Ayushman Saubhagya Shobhana Atiganda Sukarma Dhriti Shula Ganda Vriddhi Dhruva Vyaghata Harshana Vajra Siddhi Vyatipata Variyan Parigha Shiva Siddha Sadhya Shubha Shukla Brahma Indra Vaidhriti');
+  terms(karanas,'Bava Balava Kaulava Taitila Gara Vanija Vishti');
+  terms('कृष्ण पूर्णिमा औँसी किंस्तुघ्न शकुनि चतुष्पद नाग'.split(' '),'Krishna Purnima Amavasya Kimstughna Shakuni Chatushpada Naga');
+  const hi={औँसी:'अमावस्या',आइतबार:'रविवार',सोमबार:'सोमवार',मंगलबार:'मंगलवार',बुधबार:'बुधवार',बिहीबार:'गुरुवार',शुक्रबार:'शुक्रवार',शनिबार:'शनिवार','नेपाली नयाँ वर्ष':'नेपाली नव वर्ष','गाई पूजा':'गाय पूजा','माघे सङ्क्रान्ति':'मकर संक्रान्ति','फागु पूर्णिमा':'होली'};
+  const tr=word=>say(roman.get(word)||word,hi[word]||word,word);
+  const events='Nepali New Year|Buddha Jayanti|Janai Purnima|Krishna Janmashtami|Haritalika Teej|Radhashtami|Ghatasthapana|Phulpati|Maha Ashtami|Maha Navami|Vijaya Dashami|Lakshmi Puja|Gai Puja|Govardhan Puja|Bhai Tika|Chhath|Yomari Punhi|Tamu Lhosar|Maghe Sankranti|Saraswati Puja|Maha Shivaratri|Holi'.split('|');
+  Object.keys(festivals).forEach((date,i)=>festivals[date]=say(events[i],tr(festivals[date]),festivals[date]));
+  cities.vri.name=localText('Vrindavan');
+  cities.ktm.name=localText('Kathmandu');
+  const todayName=say('Today','आज'),tomorrow=say('Tomorrow','कल','भोलि');
+  const digits=n=>!uiIndex?String(n):String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
   const iso=day=>new Date(day*DAY).toISOString().slice(0,10);
-  const ad=(day,format)=>new Date(day*DAY).toLocaleDateString('en-GB',{timeZone:'UTC',...format});
+  const ad=(day,format)=>uiLang==="ne"?neDate(new Date(day*DAY),"UTC",format.month?"month":"short"):new Date(day*DAY).toLocaleDateString(uiIndex?uiLang:'en-GB',{timeZone:'UTC',...format});
   const weekday=day=>new Date(day*DAY).getUTCDay();
   const monthList=[];
   let start=Date.UTC(1943,3,14)/DAY;
@@ -35,7 +54,7 @@
     if(index<0) return null;
     const month=monthList[index];
     const number=day-month.start+1;
-    return {index,month,number,text:digits(number)+' '+month.name+' '+digits(month.year)};
+    return {index,month,number,text:digits(number)+' '+tr(month.name)+' '+digits(month.year)};
   }
   function today(){
     const parts=new Intl.DateTimeFormat('en-CA',{timeZone:cities[city].tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
@@ -57,7 +76,7 @@
     const t=Math.floor(angle/12),k=Math.floor(angle/6);
     // Approximate Lahiri offset at J2000 plus annual precession in degrees.
     const offset=23.8571+(rise.getTime()-Date.UTC(2000,0,1,12))/(DAY*365.2425)*50.29/3600;
-    const time=d=>new Date(d.getTime()+30000).toLocaleTimeString('en-US',{timeZone:place.tz,hour:'numeric',minute:'2-digit'});
+    const time=d=>new Date(d.getTime()+30000).toLocaleTimeString(uiIndex?uiLang:'en-US',{timeZone:place.tz,hour:'numeric',minute:'2-digit'});
     const result={
       rise:time(rise),set:time(event(-1)),paksha:t<15?'शुक्ल':'कृष्ण',
       tithi:t===14?'पूर्णिमा':t===29?'औँसी':names[t%15],
@@ -66,6 +85,7 @@
       karana:k===0?'किंस्तुघ्न':k>=57?['शकुनि','चतुष्पद','नाग'][k-57]:karanas[(k-1)%7],
       mark:t%15===10?'◇':t===14?'○':t===29?'●':''
     };
+    for(const key of ['tithi','paksha','star','yoga','karana'])result[key]=tr(result[key]);
     if(memo.size>400) memo.clear();
     memo.set(key,result);
     return result;
@@ -76,14 +96,14 @@
   function occasion(day,types){
     const result=[];
     const lunar=panchang(day);
-    if(types.includes('ek')&&lunar.mark==='◇') result.push(lunar.paksha+' एकादशी');
-    if(types.includes('full')&&lunar.mark==='○') result.push('पूर्णिमा');
+    if(types.includes('ek')&&lunar.mark==='◇') result.push(lunar.paksha+' '+tr('एकादशी'));
+    if(types.includes('full')&&lunar.mark==='○') result.push(tr('पूर्णिमा'));
     if(types.includes('fest')&&festivals[iso(day)]) result.push(festivals[iso(day)]);
     return result.join(' · ');
   }
   function notices(){
     const types=enabled();
-    $('#soon').textContent=['आज','भोलि'].map((label,i)=>{
+    $('#soon').textContent=[todayName,tomorrow].map((label,i)=>{
       const name=occasion(current+i,types);
       return name?label+' · '+name:'';
     }).filter(Boolean).join('  /  ');
@@ -119,8 +139,8 @@
       const date=iso(day).replaceAll('-','');
       lines.push('BEGIN:VEVENT','UID:'+city+'-'+date+'@rink088.github.io','DTSTAMP:'+stamp,
         'DTSTART:'+date+'T080000','DTEND:'+date+'T081500','TRANSP:TRANSPARENT',
-        'SUMMARY:'+title+' · Radha Smaran','DESCRIPTION:'+cities[city].name+' · Sunrise tithi or selected Nepal festival. Check local fasting dates.');
-      for(const [when,label] of [['-P1D','भोलि'],['PT0S','आज']]){
+        'SUMMARY:'+title+' · Radha Smaran','DESCRIPTION:'+cities[city].name+say(' · Sunrise tithi or selected Nepal festival. Check local fasting dates.',' · सूर्योदय की तिथि या नेपाली पर्व। व्रत स्थानीय पंचांग से जाँचें।',' · सूर्योदयको तिथि वा नेपाली पर्व। व्रत स्थानीय पात्रोमा हेर्नुहोस्।'));
+      for(const [when,label] of [['-P1D',tomorrow],['PT0S',todayName]]){
         lines.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:'+when,'DESCRIPTION:'+label+' · '+title,'END:VALARM');
       }
       lines.push('END:VEVENT');
@@ -144,7 +164,7 @@
     const info=panchang(current);
     $('#lunarNow').textContent=cities[city].name+' · '+info.paksha+' '+info.tithi;
   }
-  for(const word of ['आइत','सोम','मंगल','बुध','बिही','शुक्र','शनि']){
+  for(const word of say('Sun Mon Tue Wed Thu Fri Sat','रवि सोम मंगल बुध गुरु शुक्र शनि','आइत सोम मंगल बुध बिही शुक्र शनि').split(' ')){
     const span=document.createElement('span');
     span.textContent=word;
     $('#week').append(span);
@@ -159,7 +179,7 @@
     document.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',String(city===b.dataset.city)));
     $('#prevBs').disabled=index===0;
     $('#nextBs').disabled=index===monthList.length-1;
-    $('#bsTitle').textContent=month.name+' '+digits(month.year);
+    $('#bsTitle').textContent=tr(month.name)+' '+digits(month.year);
     $('#adRange').textContent=ad(month.start,{month:'short',year:'numeric'})+' – '+ad(month.start+month.length-1,{month:'short',year:'numeric'});
     const grid=$('#bsGrid');
     grid.replaceChildren();
@@ -172,7 +192,7 @@
       if(weekday(day)===6) button.classList.add('saturday');
       if(day===current) button.setAttribute('aria-current','date');
       button.setAttribute('aria-pressed',String(day===selected));
-      button.setAttribute('aria-label',digits(i+1)+' '+month.name+', '+iso(day)+', '+item.tithi);
+      button.setAttribute('aria-label',digits(i+1)+' '+tr(month.name)+', '+iso(day)+', '+item.tithi);
       button.innerHTML='<b>'+digits(i+1)+'</b><span>'+Number(iso(day).slice(-2))+'</span><i>'+marks+'</i>';
       button.onclick=()=>{
         selected=day;
@@ -186,19 +206,19 @@
   }
   function details(){
     const data=panchang(selected),place=cities[city];
-    $('#dailyPatro .label').textContent=selected===current?'आजको पञ्चाङ्ग':'दैनिक पञ्चाङ्ग';
-    $('#chosenBs').textContent=miti(selected).text+' · '+weekdays[weekday(selected)];
+    $('#dailyPatro .label').textContent=selected===current?'आजको पञ्चाङ्ग':say('Daily Panchang','दैनिक पंचांग','दैनिक पञ्चाङ्ग');
+    $('#chosenBs').textContent=miti(selected).text+' · '+tr(weekdays[weekday(selected)]);
     $('#chosenAd').textContent=ad(selected,{dateStyle:'medium'})+' · '+place.zone;
     const event=festivals[iso(selected)];
-    $('#festival').textContent=event?'✦ '+event+' · नेपाल':'';
+    $('#festival').textContent=event?'✦ '+event+say(' · Nepal',' · नेपाल'):'';
     $('#rise').textContent=data.rise;
     $('#set').textContent=data.set;
     $('#limbs').replaceChildren();
     for(const [label,value] of [['पक्ष · Paksha',data.paksha],['तिथि · Tithi',data.tithi],['नक्षत्र · Nakshatra',data.star],['योग · Yoga',data.yoga],['करण · Karana',data.karana]]){
       const term=document.createElement('dt'),desc=document.createElement('dd');
-      term.textContent=label;
+      term.textContent=label.split(' · ')[uiIndex?0:1];
       desc.textContent=value;
-      desc.lang='ne';
+      desc.lang=uiLang;
       $('#limbs').append(term,desc);
     }
   }

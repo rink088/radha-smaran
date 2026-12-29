@@ -8,7 +8,7 @@
   const language={
     en:['Home','Bhakti','Jap','Patro','My Journey','Good morning','Good afternoon','Good evening','Peaceful night','Begin Jap','Meditate','May your day unfold in love and devotion.'],
     hi:['होम','भक्ति','जप','पंचांग','मेरी यात्रा','सुप्रभात','शुभ दोपहर','शुभ संध्या','शुभ रात्रि','जप करें','ध्यान','आपका दिन प्रेम और भक्ति से भरा रहे।'],
-    ne:['गृह','भक्ति','जप','पात्रो','मेरो यात्रा','शुभ प्रभात','शुभ दिउँसो','शुभ साँझ','शुभ रात्री','जप सुरु','ध्यान','तपाईंको दिन प्रेम र भक्तिले भरियोस्।']
+    ne:['गृह','भक्ति','जप','पात्रो','मेरो यात्रा','शुभ प्रभात','शुभ दिउँसो','शुभ साँझ','शुभ रात्रि','जप सुरु','ध्यान','तपाईंको दिन प्रेम र भक्तिले भरियोस्।']
   };
   const offerings=[
     'May the sound of Krishna’s flute bring a little stillness to your day.',
@@ -36,7 +36,7 @@
       const v=log[d.toLocaleDateString('sv-SE')]||0;
       const cell=document.createElement('div');
       cell.title=d.toLocaleDateString();
-      cell.textContent=d.toLocaleDateString(prefs.lang,{weekday:'short'});
+      cell.textContent=prefs.lang==='ne'?['आइत','सोम','मङ्गल','बुध','बिही','शुक्र','शनि'][d.getDay()]:d.toLocaleDateString(prefs.lang,{weekday:'short'});
       const b=document.createElement('b');
       b.textContent=v;
       cell.append(b);
@@ -45,7 +45,7 @@
   }
   function update(){
     week();
-    $('#offering').textContent=offerings[lastDay%offerings.length];
+    dailyPainting(lastDay,offerings);
     const words={
       en:['Daily Darshan','Daily Wisdom','Daily practice','My Jap Mala','Begin Jap','My journal','Share','Reminders','My mala'],
       hi:['दैनिक दर्शन','आज का विचार','दैनिक साधना','मेरी जप माला','जप करें','मेरी डायरी','साझा करें','स्मरण','मेरी माला'],
@@ -115,9 +115,10 @@
     if(!$('#goal').reportValidity())return;
     Object.assign(prefs,{lang:$('#language').value,goal:$('#goal').valueAsNumber,name:$('#myName').value.trim(),favourite:$('#favourite').value,deity:$('#deity').value});
     $('#saved').textContent=save('profile',prefs)?'Saved on this device.':'Could not save on this device.';
+    if(uiLang!==prefs.lang&&read('profile',{}).lang===prefs.lang){location.reload();return}
     category.value=prefs.deity;search.value='';showLibrary();update();
   };
-  if(read('profile',null)){category.value=prefs.deity;showLibrary()}
+  if(read('profile',null)&&prefs.favourite){category.value=prefs.deity;showLibrary()}
   $('.actions .primary').onclick=()=>openPractice(prefs.favourite||mantra.value);
   $('#begin').onclick=()=>openPractice($('#choice').value);
   $('#mixToggle').onclick=()=>$('#mixToggle').setAttribute('aria-expanded',String($('#music').classList.toggle('mixOpen')));
@@ -140,10 +141,11 @@
     const [number,text,meaning]=verses[verse];
     $('#chapter').textContent=number;
     $('#gita h3').textContent=text;
-    $('#gita p').textContent=meaning;
+    $('#gita p').textContent=gitaMeaning(verse,meaning);
   }
   $('#moreVerse').onclick=()=>{verse=(verse+1)%verses.length;gita()};
   gita();
+  window.addEventListener('newDay',()=>{verse=lastDay%verses.length;gita();update()});
   function route(){
     const key=location.hash.slice(1);
     const tab=({__proto__:null,bhakti:1,guruji:1,gita:1,mantras:1,jap:2,patro:3,reminders:3,journey:4,install:4})[key]||0;

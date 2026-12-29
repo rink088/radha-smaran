@@ -30,7 +30,7 @@
     retry.hidden=!error;
   }
   async function setup(){
-    status('Preparing offline access…','Keep this page open while the app saves the prayers, artwork and music (about 22 MB).');
+    status('Preparing offline access…','Keep this page open while the app saves the prayers, artwork and music (about 26 MB).');
     try{
       const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
       const worker=registration.installing;
