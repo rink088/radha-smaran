@@ -293,7 +293,14 @@ function setMenu(open){
   navigation.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',String(open));
 }
-menu.onclick=()=>setMenu(!navigation.classList.contains('open'));
+menu.onclick=()=>{
+  const open=!navigation.classList.contains('open');
+  setMenu(open);
+  if(open) navigation.querySelector('a').focus({preventScroll:true});
+};
+document.addEventListener('focusin',event=>{
+  if(!navigation.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+});
 document.addEventListener('click',event=>{
   if(!menu.contains(event.target)) setMenu(false);
 });
@@ -339,7 +346,7 @@ async function preparePoster(){
     // The direct download and WhatsApp links also work without file sharing.
   }
 }
-$('.share').addEventListener('click',preparePoster);
+document.querySelectorAll('[data-open="sharing"]').forEach(button=>button.addEventListener('click',preparePoster));
 
 const caption = 'Radha Smaran · राधा स्मरण\n' + publicLink;
 const links = encodeURIComponent(caption + '\nQR poster: ' + publicLink + 'Radha-Smaran-Share.png');

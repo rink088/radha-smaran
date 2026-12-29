@@ -1,0 +1,123 @@
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2');font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--serif:Cormorant,Georgia,serif;--ui:DM,system-ui,sans-serif;--rose:#8c3b50;--pad:clamp(52px,5.4vw,94px)}
+[hidden],nav .compact{display:none}
+body,button,input,textarea,select,nav,.journal,.share,.primary,.sound,footer,.label,.record small,#zone,.teacher small,#calendar,#shelf small,#mantras input,#mantras textarea{font-family:var(--ui)}
+.brand,h1,h2,.teacher,.story h3,#shelf span,#track,blockquote{font-family:var(--serif);font-weight:600}
+.brand{letter-spacing:-.035em}
+.brand small{letter-spacing:.02em}
+header{padding-inline:5%;height:80px}
+nav{font-size:14px;font-weight:500;gap:clamp(16px,1.85vw,36px)}
+nav a[aria-current],nav :hover{text-decoration-thickness:1px;text-underline-offset:8px}
+#clock{padding-inline:7%}
+#calendar{font-size:13px}
+.teacher{font-size:clamp(21px,1.8vw,31px)}
+#digital{font:500 23px var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.intro{margin-left:8%;margin-bottom:7vw}
+h1{font-size:clamp(62px,6.1vw,122px);line-height:.99;letter-spacing:-.04em}
+.intro p,.story p{font:400 clamp(16px,1.25vw,21px)/1.65 var(--ui)}
+.actions{gap:14px}
+.actions button{display:flex;align-items:center;justify-content:center;gap:10px;font:500 15px var(--ui);padding:0 24px;border-radius:40px;height:52px}
+.outline{color:#743041;background:#fffaf180;border:1px solid #ae6b71}
+.outline:hover{background:var(--paper)}
+.outline svg{width:21px;height:21px}
+#music{border-radius:18px}
+#track{font-size:21px}
+#wisdom,#guruji,#mantras{padding-block:var(--pad)}
+#guruji{background:#fffaf2}
+#mantras{background:#f9f0e4}
+#shelf button{padding-block:26px}
+#shelf span{font-size:21px;line-height:1.4}
+.story h3{font-size:30px}
+.story p{margin:9px 0 30px}
+.story{max-width:62ch}
+.teaching [lang=en]{font-size:clamp(23px,2vw,34px)}
+footer{border-top:1px solid #e6cead}
+@media(max-width:1210px){
+  header{padding-inline:3%}
+  .share span{display:none}
+  nav{gap:14px}
+  header .brand{font-size:26px}
+}
+@media(max-width:1020px){
+  header{height:68px;gap:8px;flex-wrap:nowrap}
+  .utilities{margin-left:auto}
+  header .share{display:none}
+  header .journal{padding:10px 14px;border:0;background:#f7e8df}
+  header .journal span{display:inline}
+  #menu{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+  #menu[aria-expanded=true]{background:#f7e8df}
+  nav{display:none;position:absolute;top:100%;right:3%;left:auto;width:min(94%,430px);padding:12px;box-shadow:0 20px 40px #51352424;background:var(--paper);border-radius:0 0 20px 20px;border:1px solid #edddce}
+  nav.open{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  nav>*{padding:15px 4px;border-radius:12px;text-align:center;font:500 15px var(--ui)}
+  nav .compact{display:block}
+  nav>*:hover,nav a[aria-current]{background:#f7e8df;text-decoration:none}
+  .teacher{font-size:18px}
+  .intro{margin-left:5%}
+}
+@media(max-width:850px){
+  .intro{margin:-5vw 0 0;padding:0 12px 68px}
+  h1{font-size:clamp(43px,11.8vw,72px);margin:12px auto 16px}
+  .intro p{font-size:16px}
+  .actions{margin-top:24px}
+  .actions button{height:48px;font-size:14px;padding:0 18px}
+  #shelf span{font-size:18px}
+  #music{margin-top:-36px}
+  .teacher{font-size:17px}
+}
+@media(max-width:590px){
+  header .brand{font-size:clamp(22px,6vw,27px)}
+  header .brand svg{width:29px}
+  header .journal span{display:none}
+  header .journal{padding:11px}
+  #calendar{font-size:10.5px}
+  #digital{font-size:16px}
+  .teacher{font-size:16px}
+  .actions{gap:9px}
+  #track{font-size:16px}
+  #shelf button{padding:17px 6px}
+  #shelf strong{font-size:17px}
+  .intro p{font-size:15px}
+}
+@media(max-width:370px){
+  .actions button{padding:0 12px;gap:6px}
+  .teacher{font-size:14px}
+  #digital{font-size:14px}
+  #track{font-size:14px}
+}
+
+/* Meditation */
+#meditation{
+  width:100%;height:100dvh;max-width:none;max-height:none;border-radius:0;margin:0;
+  padding:0;background:linear-gradient(#fffbf2 0%,#fff8e9 36%,#fff8e9cc 55%,#fff8e922 100%),url(birds.png) center bottom/100% auto no-repeat #fff8e9
+}
+#meditation[open]{display:grid;place-items:center}
+#meditation .close{position:fixed;right:4vw;top:max(18px,env(safe-area-inset-top));border:1px solid #dcbf98;color:var(--rose);z-index:2;background:var(--paper)}
+.sanctuary{width:min(94%,450px);padding:56px 0;display:flex;align-items:center;flex-direction:column}
+.bloom{width:clamp(104px,18vmin,184px);aspect-ratio:1;display:grid;place-items:center;position:relative;border-radius:50%;margin:42px auto 32px;background:radial-gradient(#fffbef,#f7ddd1);border:1px solid #d9af83;box-shadow:0 0 64px #ffcc9566}
+.bloom:before,.bloom:after{content:"";position:absolute;inset:-9%;border:1px solid #dbad7980;border-radius:50%}
+.bloom:after{inset:-18%;border-color:#e4b68555}
+.bloom svg{width:55%;height:55%}
+#medTitle{font:normal clamp(36px,5vmin,60px)/1.45 "Kohinoor Devanagari",sans-serif;margin:8px 0 0}
+#medStatus{font:17px/1.5 Georgia;max-width:95%;margin:6px auto 24px}
+.durations{display:flex;gap:6px}
+.durations button,#medSound{border:1px solid #dcbf98;border-radius:28px;background:#fffaf1ce;font:500 14px var(--ui);padding:11px 14px}
+.durations [aria-pressed=true]{background:#f4dbd4;border-color:var(--rose);color:var(--rose)}
+#medSound{margin:16px 0;width:min(84%,300px);text-align:center}
+#session{margin:4px auto 0;min-width:175px;justify-content:center;font-weight:500}
+#endSession{margin-top:14px;color:var(--rose);padding:8px}
+#elapsed{font:400 36px var(--ui);font-variant-numeric:tabular-nums;color:var(--rose)}
+@media(prefers-reduced-motion:no-preference){
+  [data-phase=running] .bloom{animation:lotusPulse 10s ease-in-out infinite}
+  @keyframes lotusPulse{50%{transform:scale(1.12);box-shadow:0 0 85px #f2b48288}}
+}
+@media(max-width:600px){.durations button{font-size:13px;padding:12px 10px}}
+@media(max-height:690px){.bloom{width:84px;margin:24px auto 16px}.sanctuary{padding:42px 0}#medStatus{margin-bottom:12px}}
+.durations[hidden]{display:none}
+.bloom{grid-template:100% / 100%;flex:none;height:clamp(104px,18vmin,184px)}
+@media(max-height:690px){.bloom{height:84px}}
+@media(max-width:600px){
+ #meditation{background-size:100% 100%,100% auto;background-position:center,center bottom}
+ .sanctuary{padding-bottom:12vh}
+}
