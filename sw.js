@@ -1,7 +1,8 @@
 // Bump the cache version when releasing updated site files.
 const prefix='radha-smaran-offline-';
-const version=prefix+'4';
+const version=prefix+'5';
 const files=[
+  'sanctuary.js','sanctuary.css',
   'calendar/astronomy.js','calendar/months.js','calendar/patro.js','calendar/patro.css',
   'calendar/astronomy-LICENSE.txt','calendar/miti-LICENSE.txt',
   'index.html','about.html','style.css','refine.css','app.js','meditation.js','wisdom.js','mantras.js','install.js',

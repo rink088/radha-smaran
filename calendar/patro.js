@@ -212,7 +212,7 @@
     if(selected===current) selected=date;
     current=date;
     summary();
-    if($('#patro').open) display();
+    if(!$('#patro').hidden) display();
   }
   document.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{
     city=b.dataset.city;
@@ -228,7 +228,7 @@
     if(clockMode!=='local'){city=clockMode;save('patroCity',city)}
     sync(true);
   });
-  $('#openPatro').addEventListener('click',()=>{
+  window.addEventListener('showPatro',()=>{
     current=selected=today();
     display();
     $('#patro').scrollTop=0;

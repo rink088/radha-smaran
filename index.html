@@ -4,7 +4,7 @@
 <meta name="description" content="A quiet place for Radha Krishna devotion with daily Hindi and English reflections, dhuns, mantra counting and a personal journal.">
 <meta name="theme-color" content="#fffbf3">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="R. Sigdel">
 <meta property="og:title" content="Radha Smaran · राधा स्मरण">
 <meta property="og:url" content="https://rink088.github.io/radha-smaran/">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="wisdom.js?v=reflections"></script>
 <script defer src="mantras.js"></script>
-<script defer src="app.js?v=reflections"></script>
+<script defer src="app.js?v=2.0"></script>
 <link rel="stylesheet" href="refine.css?v=2">
 <script defer src="meditation.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -27,7 +27,9 @@
 <link rel="stylesheet" href="calendar/patro.css">
 <script defer src="calendar/astronomy.js"></script>
 <script defer src="calendar/months.js"></script>
-<script defer src="calendar/patro.js"></script>
+<script defer src="calendar/patro.js?v=2.0"></script>
+<link rel="stylesheet" href="sanctuary.css">
+<script defer src="sanctuary.js"></script>
 </head>
 <body id="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lotus" viewBox="0 0 48 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 34Q10 21 24 3Q38 21 24 34ZM24 34Q6 32 8 10Q15 12 18 18M24 34Q42 32 40 10Q33 12 30 18M8 21L1 19Q6 39 24 34Q42 39 47 19L40 21"/></g></symbol></svg>
@@ -42,13 +44,18 @@
 <header>
 <a class="brand" href="#home"><svg><use href="#lotus"/></svg><div>Radha Smaran<small lang="ne">राधा स्मरण</small></div></a>
 <nav id="navigation" aria-label="Main">
-<a href="#home">Home</a><a href="#music">Dhuns</a><a href="#wisdom">Daily Wisdom</a><a href="#mantras">Mantras</a><a href="#guruji">Guruji</a>
-<button class="meditate">Meditate</button>
-<button class="compact" data-open="japa">Japa counter</button>
-<button class="compact" data-open="sharing">Share</button>
-</nav><div class="utilities"><button class="share" data-open="sharing" aria-label="Share Radha Smaran" title="Share Radha Smaran"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><button class="journal" aria-label="My Journal" data-open="journal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg><span>My Journal</span></button></div><button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" title="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button>
-</header>
+<a href="#home"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg><span>Home</span></a><a href="#bhakti"><svg aria-hidden="true"><use href="#lotus"/></svg><span>Bhakti</span></a><a href="#jap"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="10" r="8" stroke-width="3" stroke-dasharray=".15 3.72"/><path d="M12 18v4m0-3-2 3m2-3 2 3"/></svg><span>Jap</span></a><a href="#patro"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></svg><span>Patro</span></a><a href="#journey"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>My Journey</span></a></nav><div class="utilities"><button id="night" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4"/></svg></button><a href="#reminders" aria-label="Festival reminders" title="Festival reminders"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4ZM10 20a2.2 2.2 0 0 0 4 0M12 2V3"/></svg></a><button class="share" data-open="sharing" aria-label="Share Radha Smaran" title="Share Radha Smaran"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><button class="journal" aria-label="My Journal" data-open="journal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg><span>My Journal</span></button></div></header>
 <main>
+<div id="landing"><section class="hero"><div aria-hidden="true" class="lamps"><i></i><i></i><i></i></div>
+<img src="vrindavan.png" alt="Radha resting beside Krishna as he plays his flute by the river in Vrindavan">
+<button class="darshan" data-open="darshan"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>Daily Darshan</span></button>
+<div class="intro">
+<div class="salute"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4"/></svg><span id="greet"></span></div>
+<h1>Radhe <em>Radhe</em></h1>
+<p id="blessing">May your day be filled with love and devotion.</p>
+<div class="actions"><button class="primary" data-open="japa"><svg><use href="#lotus"/></svg><span>Begin Jap</span></button><button class="meditate outline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M2 13h3m14 0h3M12 2v3M5 6l2 2m12-2-2 2M3 19q4-2 9 0t9 0"/></svg><span>Meditate</span></button></div>
+</div>
+</section>
 <section id="clock" aria-label="Vrindavan clock">
 <button class="grove" aria-expanded="false" aria-label="Expand illustrated clock" title="Expand illustrated clock">
 <svg class="dial" aria-hidden="true" viewBox="-100 -100 200 200">
@@ -70,34 +77,14 @@
 <span id="calendar"></span>
 
 </button>
-<a class="teacher" href="#guruji"><div class="portrait"></div><div><span>Premanand Ji Maharaj</span><small>जीवन परिचय &nbsp;→</small></div></a>
-<button id="openPatro" data-open="patro" aria-haspopup="dialog">
+<a class="teacher" href="#guruji"><div class="portrait"></div><div><span>Premanand Ji Maharaj</span><small>Guruji’s story &nbsp; →</small></div></a>
+<button id="openPatro">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2M14 15h2"/></svg>
 <strong id="miti" lang="ne">नेपाली मिति</strong><span lang="ne"><span id="lunarNow"></span><span id="soon" aria-live="polite"></span></span><span class="openLabel">पात्रो · Panchang →</span>
 </button>
 </section>
 
-<section class="hero">
-<img src="vrindavan.png" alt="Radha resting beside Krishna as he plays his flute by the river in Vrindavan">
-<div class="intro">
-<div class="label" lang="hi">श्री राधे</div>
-<h1>My journey to<br><em>Radha Krishna</em></h1>
-<p>A quiet space for devotion, remembrance,<br>and the practice of divine love.</p>
-<div class="actions"><button class="primary" data-open="japa"><svg><use href="#lotus"/></svg>Begin Japa</button><button class="meditate outline"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M2 13h3m14 0h3M12 2v3M5 6l2 2m12-2-2 2M3 19q4-2 9 0t9 0"/></svg>Meditate</button></div>
-</div>
-</section>
-<section id="music" aria-label="Devotional music"><audio loop autoplay preload="auto"></audio><div class="record"><div class="cover"></div><div><small>DEVOTIONAL DHUNS</small>
-<select id="track" aria-label="Choose a dhun"><option value="flute.mp3">Krishna flute</option><option value="dawn.mp3">Braj at Dawn</option><option value="yamuna.mp3">Yamuna Evening</option><option value="lotus.mp3">Lotus Prayer</option><option value="twilight.mp3">Temple Twilight</option><option value="radha.mp3">Radha · Sitar</option><option value="evening.mp3">Vrindavan Dhun</option></select></div></div><div class="transport"><button id="prev" aria-label="Previous dhun" title="Previous dhun"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5V19M19 5L8 12L19 19Z"/></svg></button><button class="flute" aria-label="Play Krishna flute"><span aria-hidden="true">▶</span></button><button id="next" aria-label="Next dhun" title="Next dhun"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5V19M5 5L16 12L5 19Z"/></svg></button></div><div class="mix">
-<label class="volume" title="Music volume"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg><input type="range" min="0" max="100" value="35" aria-label="Music volume"></label>
-<button id="birds" class="sound" aria-label="Bird sounds" aria-pressed="true" title="Bird sounds">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19Q7 15 11 7C14 1 20 3 20 7L23 9L19 10Q17 21 2 19ZM7 17Q12 17 14 11M12 18L13 21M17 7h.2"/></svg><span>Birds</span></button>
-<button class="sound river" title="River sounds" aria-label="River sounds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg><span>River</span></button>
-</div></section>
-<div class="install-row" id="install" hidden>
-<button id="installHelp" type="button" data-open="installGuide"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Install app</span></button>
-<span id="offlineState" role="status">Preparing offline access…</span>
-</div>
-<section id="wisdom">
+<div class="below"><section id="wisdom">
 <div class="label">Daily Wisdom</div>
 <div class="verse"><button aria-label="Previous teaching">‹</button><div class="teaching" aria-live="polite" aria-atomic="true">
 <div class="wisdom-kind"></div><blockquote><span lang="hi"></span><span lang="en"></span></blockquote>
@@ -106,6 +93,8 @@
 <button class="today" hidden>Back to today</button>
 <button class="write" data-open="journal">Reflect in my journal &nbsp; →</button>
 </section>
+<section class="panel progressCard"><div class="label">Daily practice</div><svg aria-hidden="true"><use href="#lotus"/></svg><h2 class="dailyCount"></h2><progress class="goals"></progress><a href="#jap">My jap practice →</a></section></div></div>
+<section id="bhakti" hidden><div class="hub"><h2>Bhakti</h2><div class="links"><a href="#guruji"><i class="portrait"></i>Guruji</a><button class="meditate"><svg aria-hidden="true"><use href="#lotus"/></svg>Meditate</button><a href="#music"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M9 17V5L20 3V15M9 9L20 7M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Dhuns</a><a href="#gita"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>Gita</a></div></div>
 <section id="mantras">
 <div class="label" lang="hi">मंत्र एवं नाम जप</div>
 <h2>Mantras &amp; Japa</h2>
@@ -118,7 +107,8 @@
 <input id="pronunciation" maxlength="500" placeholder="Pronunciation (optional)" aria-label="Pronunciation">
 <button class="primary">Save &amp; begin</button><small id="customError">Saved in this browser.</small></form></details>
 </section>
-<section id="guruji">
+<section id="gita" class="panel"><div class="label">Bhagavad Gita · <span id="chapter"></span></div><h3 lang="sa"></h3><p></p><button id="moreVerse" class="write">Next verse →</button></section></section>
+<section hidden id="guruji"><a href="#bhakti">← Bhakti</a>
 <div class="label" id="lifeLabel" lang="hi">जीवन परिचय</div>
 <h2 id="lifeTitle" lang="hi">श्री हित प्रेमानंद गोविंद शरण जी महाराज</h2>
 <div class="lifeLanguages" role="group" aria-label="Biography language">
@@ -217,15 +207,8 @@
 <p>In Vrindavan, a visit to the Shri Radha Vallabh temple opened a new chapter. Under Shri Hit Gaurangi Sharan Ji Maharaj, he learned to worship Radha and Krishna through loving service as a companion of Shri Radha.</p>
 <small>Read more at <a href="https://radhakelikunj.com/about/about-maharaj-ji/">Radha Keli Kunj</a> and <a href="https://bhajanmarg.com/en/spiritual-journey-of-premanand-ji-maharaj-quest-to-varanasi/">Bhajan Marg</a></small>
 </div></div></section>
-</main>
-<footer><a class="brand" href="#home"><svg><use href="#lotus"/></svg><div>Radha Smaran<small lang="ne">राधा स्मरण</small></div></a><div class="blessing"><b lang="hi">राधे राधे</b> 🙏 <i>R. Sigdel</i></div><a href="#home">Back to top ↑</a></footer>
-<div class="site-notes">
-<p>Radha Smaran is an independent devotional project, unaffiliated with Shri Premanand Ji Maharaj or his ashram.</p>
-<p>Artwork, instrumental dhuns and bird ambience were created with AI.</p>
-<div><a href="about.html#credits">Copyright &amp; credits</a><a href="about.html#privacy">Privacy</a><a href="about.html#terms">Terms of use</a><a href="about.html#requests">Request a correction or removal</a></div>
-</div>
-<dialog id="patro" aria-labelledby="patroTitle">
-<button class="close" aria-label="Close calendar">×</button>
+<section hidden id="patro" aria-labelledby="patroTitle">
+
 <div class="patroHead">
 <h2 id="patroTitle" lang="ne">नेपाली पात्रो</h2>
 <div class="cities" aria-label="Panchang location" role="group">
@@ -264,6 +247,45 @@
 <p>The date follows the selected city. Panchang shows the weekday, lunar phase and divisions at local sunrise. Times are estimates for the city centre, using a level horizon and an approximate Lahiri ayanamsha. A lunar day may span two sunrises or fall between them.</p>
 <p>The symbols show sunrise tithis, not prescribed fasting dates. Selected Nepal festivals are included for BS 2083. Check your local tradition for observances. Month tables cover BS 2000–2090. Future dates may change.</p>
 <p lang="ne">पञ्चाङ्ग छानिएको स्थानको सूर्योदयमा आधारित छ। व्रत र पर्वको निर्णयका लागि स्थानीय पात्रो हेर्नुहोस्।</p></details>
+</section>
+
+<section id="jap" hidden class="panel hub">
+<div class="label">नाम जप</div><h2>My Jap Mala</h2>
+<div class="garland"><svg aria-hidden="true"><use href="#lotus"/></svg><strong class="dailyCount"></strong></div>
+<progress class="goals"></progress><p id="goalMessage"></p><div id="weekLog" aria-label="Last seven days"></div>
+<label>Practice<select id="choice"></select></label><button class="primary" id="begin">Begin Jap</button>
+<a href="#journey">Change my goal →</a></section>
+<section id="journey" class="hub" hidden><h2>My Journey</h2>
+<div class="links"><button data-open="journal">My journal</button><button data-open="sharing">Share</button><a href="#reminders">Reminders</a><a href="#jap">My mala</a></div>
+<div class="panel"><div class="label">My practice</div>
+<p id="milestone"></p>
+<label>My name<input id="myName" maxlength="24" placeholder="Optional"></label>
+<label>Navigation &amp; greeting<select id="language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ne">नेपाली</option></select></label>
+<label>Favourite deity<select id="deity"></select></label>
+<label>Favourite mantra<select id="favourite"></select></label>
+<label>Daily goal · repetitions<input id="goal" type="number" min="1" max="100000" required></label>
+<button id="prefs" class="primary">Save preferences</button><p id="saved" role="status"></p></div><div class="install-row" id="install" hidden>
+<button id="installHelp" type="button" data-open="installGuide"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Install app</span></button>
+<span id="offlineState" role="status">Preparing offline access…</span>
+</div>
+</section></main><section id="music" aria-label="Devotional music"><audio loop autoplay preload="auto"></audio><div class="record"><div class="cover"></div><div><small>Now playing</small>
+<select id="track" aria-label="Choose a dhun"><option value="flute.mp3">Krishna flute</option><option value="dawn.mp3">Braj at Dawn</option><option value="yamuna.mp3">Yamuna Evening</option><option value="lotus.mp3">Lotus Prayer</option><option value="twilight.mp3">Temple Twilight</option><option value="radha.mp3">Radha · Sitar</option><option value="evening.mp3">Vrindavan Dhun</option></select></div></div><div class="transport"><button id="prev" aria-label="Previous dhun" title="Previous dhun"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5V19M19 5L8 12L19 19Z"/></svg></button><button class="flute" aria-label="Play Krishna flute"><span aria-hidden="true">▶</span></button><button id="next" aria-label="Next dhun" title="Next dhun"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5V19M5 5L16 12L5 19Z"/></svg></button></div><button id="mixToggle" aria-label="Sound controls" aria-expanded="false"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h2m4 0h10M8 4v4h4V4ZM14 10v4h4v-4ZM6 16v4h4v-4Z"/></svg></button><div class="mix">
+<label class="volume" title="Music volume"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg><input type="range" min="0" max="100" value="35" aria-label="Music volume"></label>
+<button id="birds" class="sound" aria-label="Bird sounds" aria-pressed="true" title="Bird sounds">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19Q7 15 11 7C14 1 20 3 20 7L23 9L19 10Q17 21 2 19ZM7 17Q12 17 14 11M12 18L13 21M17 7h.2"/></svg><span>Birds</span></button>
+<button class="sound river" title="River sounds" aria-label="River sounds" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg><span>River</span></button>
+</div></section>
+
+<footer><a class="brand" href="#home"><svg><use href="#lotus"/></svg><div>Radha Smaran<small lang="ne">राधा स्मरण</small></div></a><div class="blessing"><b lang="hi">राधे राधे</b> 🙏 <i>R. Sigdel</i></div><a href="#home">Back to top ↑</a></footer>
+<div class="site-notes">
+<p>Radha Smaran is an independent devotional project, unaffiliated with Shri Premanand Ji Maharaj or his ashram.</p>
+<p>Artwork, instrumental dhuns and bird ambience were created with AI.</p>
+<div><a href="about.html#credits">Copyright &amp; credits</a><a href="about.html#privacy">Privacy</a><a href="about.html#terms">Terms of use</a><a href="about.html#requests">Request a correction or removal</a></div>
+</div>
+<dialog id="darshan" aria-labelledby="darshanTitle"><button class="close" aria-label="Close darshan">×</button>
+<img src="vrindavan.png" alt="Radha and Krishna by the Yamuna">
+<div id="darshanTitle" class="label">Daily Darshan</div>
+<p id="offering"></p><button id="shareBlessing" class="write">Share blessing</button><span role="status" id="sent"></span>
 </dialog>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <button class="close" aria-label="Close">×</button>

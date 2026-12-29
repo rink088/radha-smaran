@@ -1,0 +1,270 @@
+:root{--paper:#fffbf5;--rose:#923e55;--leaf:#215c53;--surface:#fffdf9;--edge:#eaddca;--sub:#795f4c;--wash:#f9efe4;--ink:#422d29;--card:0 4px 16px #67352108;--wide:min(91%,1400px)}
+html{scroll-padding:100px 0 170px}
+body{background:var(--paper);color:var(--ink);padding-bottom:125px}
+[hidden]{display:none!important}
+header{height:84px;padding:0 max(4.5%,(100vw - 1400px)/2);border:0;z-index:8;gap:12px}
+header .brand{font-size:30px;line-height:1;gap:10px;white-space:nowrap}
+header .brand svg{width:46px;height:42px}
+header .brand small{font-size:14px;display:block;letter-spacing:1px;text-align:center;margin-top:4px}
+#navigation{display:flex;position:static;width:auto;padding:0;background:none;box-shadow:none;border:0;gap:clamp(13px,2.4vw,45px);color:var(--sub)}
+#navigation a{padding:12px 0;display:flex;align-items:center;gap:8px;font-size:15px;text-decoration:none;position:relative;white-space:nowrap}
+#navigation a[aria-current],#navigation a:hover{color:var(--rose)}
+#navigation a[aria-current]:after{content:'';position:absolute;bottom:1px;left:0;right:0;background:currentColor;height:2px;border-radius:2px}
+#navigation svg,header .utilities svg,.icon{width:20px;height:20px;color:inherit}
+#navigation a:nth-child(2) svg{width:24px}
+header .utilities{gap:8px}
+header .utilities :is(a,button){display:grid;place-items:center;border-radius:50%;border:1px solid var(--edge);background:var(--surface);width:40px;height:40px;padding:0;color:var(--ink)}
+header .utilities :is(a,button):hover{color:var(--rose);background:var(--wash)}
+header .utilities span,header .utilities .share,#night svg+svg,.dark #night svg:first-child{display:none}
+.dark #night svg+svg{display:block}
+main,#landing{width:100%}
+main{width:var(--wide);margin:8px auto 30px}
+.hero{display:flex;min-height:0;height:clamp(360px,32.5vw,510px);overflow:hidden;border-radius:30px;background:#fbe5c6;box-shadow:inset 0 0 0 1px #8f5f1c14}
+.hero img{display:block;position:absolute;object-position:76% 33%;height:100%;width:100%;object-fit:cover}
+.hero:after{background:linear-gradient(90deg,#fff0d7ab 0%,#fff1d6bf 29%,transparent 55%)}
+.intro{margin:0 0 0 6%;padding:0;text-align:left;color:#49281e}
+.salute{display:flex;align-items:center;gap:10px;text-transform:uppercase;font:650 12px var(--ui);letter-spacing:2.5px;color:#895125;max-width:38vw;overflow-wrap:anywhere}
+.salute svg{width:23px;height:23px;flex:none}
+.salute:after{content:"";width:58px;height:1px;background:linear-gradient(90deg,#b37c35,transparent)}
+h1{margin:14px 0 12px;font-size:clamp(61px,6.4vw,100px);letter-spacing:-.05em;line-height:1}
+.intro p{font:400 clamp(15px,1.18vw,20px)/1.55 var(--ui);margin:0;color:#604536;max-width:36vw}
+.actions{gap:14px;margin-top:clamp(22px,2.3vw,40px);justify-content:start}
+.actions button{height:49px;font-size:15px;padding:0 24px}
+.actions .outline{border:1px solid #a66654;color:#733245;background:#fff8e699}
+.actions .outline svg{color:inherit}
+.actions button:hover,.links>*:hover{transform:translateY(-2px)}
+#clock{display:grid;grid-template-columns:auto 1fr 1fr 1fr;padding:0;background:none;border:none;margin:20px 0;gap:18px;position:relative}
+#clock:before,#openPatro,.teacher,.panel,#wisdom,#patro,.links>*{border:1px solid var(--edge);box-shadow:var(--card);border-radius:22px;background:var(--surface)}
+#clock:before{content:"";grid-area:1/1/2/3;align-self:stretch;background:linear-gradient(90deg,var(--surface) 48%,transparent 138%),url(birds.png) right center/auto 100%}
+#clock .grove{grid-area:1/1;background:none;width:clamp(65px,6vw,95px);aspect-ratio:1;margin-left:1.8vw}
+#clock .grove .dial{width:100%}
+#clock .clockInfo{grid-area:1/2;padding:20px 0;gap:3px}
+#digital{font:550 clamp(19px,1.65vw,28px) var(--ui);color:var(--ink)}
+#zone,.teacher small,.openLabel{font:600 11px var(--ui);color:var(--leaf);letter-spacing:1.4px;text-transform:uppercase}
+#calendar,#lunarNow,#soon{font:13px/1.45 var(--ui);color:var(--sub)}
+#soon{color:var(--rose)}
+#openPatro,.teacher{padding:18px 2vw;align-self:stretch;justify-self:stretch;max-width:none}
+#openPatro{grid-area:1/3;display:grid;grid-template-columns:auto 1fr;gap:3px 20px;text-align:left;align-content:center;color:var(--ink)}
+#openPatro svg{grid-area:1/1/4/2;display:block;margin:0;width:58px;height:58px;padding:14px;border-radius:50%;color:var(--leaf);background:#e8f1e9}
+.openLabel{grid-area:1/2;color:var(--leaf)}
+#miti{color:var(--ink);font-size:20px}
+.teacher{grid-area:1/4;gap:22px;font-size:clamp(19px,1.65vw,26px);line-height:1.09}
+.teacher .portrait{width:clamp(52px,5vw,76px);flex:none}
+.teacher small{color:var(--rose);display:block;font-size:10px}
+#clock.expanded .grove{grid-area:2/1/3/-1;width:100%;margin:0;aspect-ratio:4;background:url(birds.png) center/cover}
+#clock.expanded .grove .dial{width:22%}
+#clock.expanded .clockInfo{padding-left:2vw;grid-column:1/3}
+.below{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.panel,#wisdom{padding:32px;text-align:center}
+#wisdom{background:linear-gradient(115deg,#cb7f6810,transparent),var(--surface)}
+.label{color:var(--rose);letter-spacing:2px}
+.teaching{margin:0 0 10px;color:var(--sub)}
+.teaching blockquote{margin:10px auto}
+.teaching [lang=hi]{font-size:20px}
+.teaching [lang=en]{font-size:22px;color:var(--ink)}
+.wisdom-kind{font-size:12px;margin:10px 0 0}
+.progressCard{background:linear-gradient(#f7c58f0a,#faab9220),var(--surface);display:flex;flex-direction:column;align-items:center;gap:20px}
+.progressCard>svg,.garland svg{width:90px;height:75px;transform:scale(var(--growth))}
+.progressCard h2{font:500 26px var(--ui);margin:0}
+.progressCard a,.hub a,.hub p{font:500 15px/1.6 var(--ui);color:var(--leaf)}
+progress{border:none;border-radius:8px;overflow:hidden;width:80%;height:8px;accent-color:var(--rose)}
+progress::-webkit-progress-bar{background:var(--wash)}
+progress::-webkit-progress-value{background:var(--rose)}
+#music{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:var(--wide);background:var(--surface);border:1px solid var(--edge);z-index:7;margin:0;max-width:1400px;padding:12px 24px;grid-template-columns:1fr auto 1fr;border-radius:23px;box-shadow:0 8px 40px #5e301522,0 2px 6px #62310609}
+#mixToggle{display:none}
+#music .cover{display:block;width:54px;height:54px;border-radius:14px}
+.record small{text-transform:uppercase;color:var(--sub)}
+#track{color:var(--ink);font:600 17px var(--ui);width:190px}
+#track option{background:var(--surface)}
+#music .mix .sound{font-size:13px;border-color:var(--edge)}
+#music .mix .sound[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf)}
+.volume input{accent-color:var(--rose);width:9vw;max-width:145px}
+#patro{margin:auto;text-align:center;max-height:none;overflow:hidden;width:min(100%,980px)}
+.hub,#gita{max-width:850px;margin:24px auto;text-align:center}
+.hub h2{font-size:48px;margin:12px 0 25px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.links>*{display:flex;align-items:center;justify-content:center;color:var(--leaf);font-size:15px;padding:15px;gap:10px;flex:1}
+.links svg,.links .portrait{width:28px;height:28px;color:inherit}
+#mantras,#guruji{background:transparent;padding:36px 0}
+#gita h3{white-space:pre-line;font-weight:500;font-size:21px;line-height:1.9}
+#jap,.hub .panel{max-width:620px;margin:25px auto}
+.garland{margin:20px auto;width:185px;aspect-ratio:1;border:7px dotted #c79955;border-radius:50%;display:grid;align-content:center;justify-items:center;gap:6px}
+.hub label{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;margin:16px 0;font-size:15px}
+.hub :is(input,select){padding:12px;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:12px;width:55%;font:15px var(--ui)}
+.hub .primary{margin:20px auto}
+footer,.site-notes{background:transparent}
+#welcome{animation-delay:1.3s;animation-duration:.6s}
+@media(prefers-reduced-motion:reduce){#welcome{display:none}}
+body[data-light=dawn] .hero img{filter:saturate(1.08) sepia(.07)}
+body[data-light=evening] .hero img{filter:sepia(.21) saturate(1.25)}
+body[data-light=night] .hero img{filter:brightness(.87) hue-rotate(-15deg)}
+body.dark{--paper:#142326;--surface:#1e3034;--ink:#fff1da;--rose:#f8afbe;--edge:#3b5052;--leaf:#abd8c5;--sub:#d9c7b5;--wash:#324449;--gold:#e9bf86;color-scheme:dark}
+.dark .hero{background:#243339}
+.dark .hero:after{background:radial-gradient(#fff4 1px,transparent 1px) 0 0/57px 67px,linear-gradient(90deg,#172735 2%,#172735ec 27%,#12263e4d 65%)}
+.dark .hero img{filter:brightness(.78) hue-rotate(-19deg)}
+.dark :is(.intro,.intro p,.salute,.site-notes p,.site-notes a,.story p,#lifeHindi .bioLead,#shelf small,.patroNotes p,.legend,#week,.sunTimes,.sunTimes strong,#dailyPatro .label,.cities button,dialog p,.blessing,#reminders,#reminders p,#install, #install button,#install span,.mix .sound[aria-pressed=true]){color:var(--ink)}
+.dark :is(.primary,.flute,#music .mix .sound[aria-pressed=true],#reminders button,.cities [aria-pressed=true],#bsGrid [aria-pressed=true],.lifeLanguages [aria-pressed=true]){background:#843b50;color:#fff}
+.dark :is(.outline,#count,#lifeHindi aside,#reminders,#dailyPatro,#bsToday,.links>*,#bsGrid button:hover:not([aria-pressed=true]),#shelf button,.volume,.install-row,textarea,select,input,#journal article){background:var(--wash);color:var(--ink)}
+.dark .patroHead{background:linear-gradient(#16263499,#162634aa),url(birds.png) center/cover}
+.dark #openPatro svg{background:var(--wash)}
+.dark #clock:before{background:linear-gradient(90deg,var(--surface) 58%,transparent 150%),url(birds.png) right center/auto 100%}
+.dark .teacher:hover span,.dark .clockInfo:hover #digital{color:var(--rose)}
+@media(max-width:1100px){
+:root{--wide:94%}
+header{padding:0 3%}
+header .brand{font-size:25px}
+#navigation a{font-size:14px;gap:5px}
+#navigation{gap:16px}
+#clock{gap:12px}
+#clock .grove{width:55px;margin-left:14px}
+#clock #calendar{font-size:11px}
+#openPatro,.teacher{gap:10px;padding:15px}
+#openPatro svg{width:40px;height:40px;padding:9px}
+#openPatro{row-gap:3px}
+.teacher{gap:15px}
+.mix .sound span{display:none}
+}
+@media(max-width:930px){
+body{padding-bottom:calc(155px + env(safe-area-inset-bottom))}
+header{height:68px;flex-wrap:nowrap}
+header .brand svg{width:36px}
+#navigation{position:fixed;inset:auto 0 0;width:100%;padding:8px 1% calc(9px + env(safe-area-inset-bottom));justify-content:space-around;gap:0;z-index:10;background:var(--surface);border-top:1px solid var(--edge);border-radius:0}
+#navigation a{display:flex;flex-direction:column;gap:4px;font-size:12px;padding:2px;min-width:17%}
+#navigation a svg{height:23px;width:24px}
+#navigation a[aria-current]:after{top:-9px;bottom:auto;right:24%;left:24%;height:3px}
+#music{bottom:calc(72px + env(safe-area-inset-bottom));padding:8px 14px;grid-template-columns:1fr auto auto;gap:6px;border-radius:18px}
+#music .mix{display:none}
+#music.mixOpen .mix{display:flex;grid-column:1/-1;justify-content:space-between;width:100%;padding:8px 0 2px;border-top:1px solid var(--edge)}
+.mix .sound span{display:inline}
+#mixToggle{display:grid;place-items:center;height:40px;width:34px}
+.volume input{width:25vw}
+#clock{grid-template-columns:auto 1fr 1fr}
+#clock .teacher{grid-area:2/1/3/-1;justify-content:center;padding:12px}
+.teacher .portrait{width:42px}
+#clock.expanded .grove{grid-row:3}
+.teacher small{display:inline;margin-left:14px}
+.below{grid-template-columns:1fr}
+.hero{height:340px}
+.intro{margin-left:4%}
+h1{font-size:6.8vw}
+.intro p{max-width:38vw}
+.actions button{height:44px;font-size:14px;padding:0 14px}
+}
+@media(max-width:700px){
+:root{--wide:92%}
+header{height:65px;padding:0 4%}
+header .brand{font-size:clamp(20px,5.7vw,28px);gap:5px}
+header .brand small{font-size:12px}
+header .utilities{gap:5px}
+header .utilities :is(button,a){width:35px;height:35px}
+header .utilities svg{width:18px;height:18px}
+main{margin-top:2px}
+.hero{display:block;height:auto;border-radius:22px;background:#fff0d9}
+.hero img{position:relative;height:62vw;object-position:95% 25%}
+.hero:after{background:linear-gradient(transparent 42vw,#fff0d9 62vw)}
+.dark .hero:after{background:linear-gradient(transparent 35vw,#243339 62vw)}
+.intro{position:relative;text-align:center;margin:-6vw auto 0;padding:0 10px 22px}
+.salute{justify-content:center;font-size:10px;letter-spacing:1.6px;max-width:100%;gap:7px}
+.salute:after{display:none}
+.salute svg{width:18px;height:18px}
+h1{font-size:clamp(44px,12.2vw,72px);margin:6px 0}
+.intro p{font-size:13px;max-width:none}
+.actions{margin-top:16px;justify-content:center;gap:10px}
+.actions button{height:43px;padding:0 17px;gap:7px}
+#clock{margin:12px 0;grid-template-columns:1fr 1fr;gap:10px}
+#clock:before{grid-column:1;background:linear-gradient(90deg,var(--surface) 50%,transparent 165%),url(birds.png) right center/auto 100%}
+#clock .grove{grid-area:1/1;align-self:start;justify-self:end;width:34px;margin:12px 9px 0 0;z-index:1}
+#clock .clockInfo,#clock.expanded .clockInfo{grid-area:1/1;align-self:stretch;justify-self:stretch;padding:14px;align-content:center;gap:6px}
+#zone,.openLabel{font-size:10px;letter-spacing:.6px}
+#zone{max-width:calc(100% - 28px);min-height:28px}
+#digital{font-size:clamp(15px,4.5vw,21px)}
+#clock #openPatro{grid-area:1/2;display:flex;flex-direction:column;align-items:start;justify-content:center;gap:6px;padding:12px}
+#openPatro svg{display:none}
+#miti{font-size:17px}
+#calendar,#lunarNow,#soon{font-size:11px;line-height:1.4}
+#clock .teacher{font-size:18px}
+.teacher small{display:block;margin:4px 0 0;letter-spacing:1px}
+#clock:before,#openPatro,.teacher,.panel,#wisdom,#patro,.links>*{border-radius:17px}
+.panel,#wisdom{padding:22px 12px}
+.teaching [lang=hi]{font-size:16px}
+.teaching [lang=en]{font-size:19px}
+.verse button{width:29px;height:29px}
+#music{padding:7px 10px;gap:2px}
+.record{gap:8px}
+#music .cover{width:40px;height:40px;border-radius:10px}
+#track{width:calc(92vw - 220px);max-width:200px;font-size:14px}
+.record small{font-size:9px;letter-spacing:1px;margin:0}
+.transport{gap:1px}
+.transport button{width:33px;height:40px}
+.transport .flute{width:39px;height:39px}
+#mixToggle{width:30px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hub h2{font-size:38px}
+.hub label{font-size:14px}
+.panel .label{gap:8px;font-size:11px}
+#patro .patroBody{padding:9px}
+#navigation a{font-size:11px}
+}
+@media(max-width:380px){
+#music .cover{display:none}
+#track{width:calc(92vw - 165px)}
+header .brand svg{width:27px}
+.actions button{padding:0 11px;font-size:13px}
+#clock .clockInfo,#clock.expanded .clockInfo{padding:9px}
+#clock .grove{width:26px;margin:11px 7px}
+#zone,.openLabel{font-size:9px}
+#clock #openPatro{padding:10px}
+#clock .teacher{font-size:16px}
+#navigation a{font-size:10px}
+}
+.dark #navigation a[aria-current],.dark #navigation a:hover{background:transparent}
+.dark .brand small,.dark .site-notes,.dark footer,.dark #shelf span,.dark #verses *,.dark #entries *{color:var(--sub)}
+.dark #track{background:transparent}
+.dark input::placeholder,.dark textarea::placeholder{color:var(--sub)}
+.dark #patroTitle{color:#ffefd1}
+.dark #clock:before{background:linear-gradient(90deg,var(--surface) 55%,transparent 215%),url(birds.png) right center/auto 100%}
+#navigation:lang(ne) a,#navigation:lang(hi) a{font-size:15px}
+.darshan{display:flex;gap:6px;align-items:center;background:#fff9eceb;color:#6c3532;position:absolute;right:22px;bottom:20px;font:600 13px var(--ui);border-radius:24px;padding:10px 16px;box-shadow:0 3px 14px #4c23152b}
+.darshan:hover{background:#fff}
+.darshan svg{width:17px;height:17px}
+#darshan{width:min(94%,1050px);padding:0 0 30px;background:var(--surface);max-height:90dvh}
+#darshan img{width:100%;display:block;max-height:60dvh;object-fit:cover;object-position:right 35%;margin-bottom:25px}
+#darshan .close{background:var(--surface);color:var(--rose)}
+#darshan p{font:italic 600 clamp(24px,2.2vw,34px)/1.28 var(--serif);max-width:28em;margin:15px auto;color:var(--ink);padding:0 22px}
+#sent{display:block;font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+#weekLog{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;color:var(--sub);font-size:13px}
+#weekLog b{display:block;padding:8px 0;color:var(--leaf);background:var(--wash);margin-top:5px;border-radius:12px;overflow-wrap:anywhere}
+#weekLog div:last-child b{background:var(--leaf);color:var(--paper)}
+.dark #meditation{background:linear-gradient(#142326 0%,#142326ed 55%,#14232666),url(birds.png) center bottom/100% auto no-repeat #142326}
+.dark .bloom,.dark .durations button,.dark #medSound,.dark .networks>*,.dark #socialUpload *{background:var(--wash);color:var(--ink)}
+.dark .durations [aria-pressed=true]{background:#843b50}
+.dark #guruji .story p,.dark #socialUpload summary,.dark #shareTip,.dark .site-notes p,.dark #mantras input,.dark #mantras textarea{color:var(--ink)}
+.dark .transport button:not(.flute):hover,.dark .verse button:hover{background:var(--wash)}
+.dark #welcome{background-color:#142326}
+.lamps{display:none}
+[data-light=evening] .lamps{display:flex;position:absolute;bottom:8%;left:39%;gap:12px;align-items:end}
+.lamps i{width:26px;height:9px;border-radius:0 0 18px 18px;background:linear-gradient(#c67c31,#854023);border-top:2px solid #ffcd74}
+.lamps i:before{content:'';display:block;width:9px;height:14px;background:#fffaac;border-radius:100% 0 80% 50%;transform:translate(9px,-17px) rotate(-23deg);box-shadow:0 0 10px 6px #ffb023ba}
+.lamps i:nth-child(2){transform:scale(1.3)}
+@media(max-width:700px){
+.darshan{bottom:auto;top:12px;right:12px;font-size:11px;padding:7px 10px}
+#darshan img{height:44dvh;object-position:90% center}
+#navigation:lang(ne) a,#navigation:lang(hi) a{font-size:12px}
+[data-light=evening] .lamps{top:42vw;left:7%;bottom:auto;transform:scale(.7)}
+}
+@media(min-width:701px) and (max-width:930px){.darshan{bottom:12px;right:12px}}
+@supports(padding-top:env(safe-area-inset-top)){
+header{margin-top:env(safe-area-inset-top)}
+}
+header .utilities{margin-left:0}
+#navigation a[aria-current],#navigation a:hover{background:none}
+@media(min-width:931px) and (max-width:1060px){
+#navigation{margin:auto}
+#navigation a{font-size:13px}
+#navigation a svg{width:17px}
+header .utilities{gap:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+#navigation a,.actions button,.links>*,.teacher,#openPatro{transition:color .2s,transform .2s,box-shadow .2s}
+.teacher:hover,#openPatro:hover{box-shadow:0 8px 20px #67352114;transform:translateY(-2px)}
+}

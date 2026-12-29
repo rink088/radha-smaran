@@ -110,7 +110,8 @@ function openPractice(id){
   mantra.onchange();
   $('#japa').showModal();
 }
-function setCount(value){
+function setCount(value,trackDaily=true){
+  if(trackDaily) window.dispatchEvent(new CustomEvent('practice',{detail:{change:value-count,id:mantra.value}}));
   count=value;
   save(mantra.value,count);
   displayCount();
@@ -121,7 +122,7 @@ $('#count').onclick=()=>{
 };
 $('#undo').onclick=()=>setCount(Math.max(0,count-1));
 $('#reset').onclick=()=>{
-  if(count && confirm('Reset the count for this practice?')) setCount(0);
+  if(count && confirm('Reset the count for this practice?')) setCount(0,false);
 };
 loadJapa();
 const aliases={vallabh:'rada ballav radha ballabh radha vallabh',tandav:'shiv tandav shiva tandab shiv tandab shiv tandava शिवताण्डव शिव तांडव',chalisa:'hanuman chalisha हनुमानचालीसा'};
@@ -286,42 +287,6 @@ function changeTrack(direction){
 }
 $('#prev').onclick=()=>changeTrack(-1);
 $('#next').onclick=()=>changeTrack(1);
-
-const menu=$('#menu');
-const navigation=$('#navigation');
-function setMenu(open){
-  navigation.classList.toggle('open',open);
-  menu.setAttribute('aria-expanded',String(open));
-}
-menu.onclick=()=>{
-  const open=!navigation.classList.contains('open');
-  setMenu(open);
-  if(open) navigation.querySelector('a').focus({preventScroll:true});
-};
-document.addEventListener('focusin',event=>{
-  if(!navigation.contains(event.target) && !menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener('click',event=>{
-  if(!menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape' && navigation.classList.contains('open')){
-    setMenu(false);
-    menu.focus();
-  }
-});
-function highlightSection(){
-  let active='#home';
-  for(const id of ['#music','#wisdom','#mantras','#guruji']){
-    if($(id).getBoundingClientRect().top <= 115) active=id;
-  }
-  for(const link of navigation.querySelectorAll('a')){
-    if(link.hash===active) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  }
-}
-window.addEventListener('scroll',highlightSection,{passive:true});
-highlightSection();
 
 const publicLink='https://rink088.github.io/radha-smaran/';
 const posterButton=$('#sendPoster');
