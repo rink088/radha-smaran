@@ -246,7 +246,7 @@ track.value = read('track','dawn.mp3');
 if(!track.value) track.selectedIndex = 0;
 flute.src = track.value;
 track.onchange = () => {
-  save('track',track.value);
+  if(!track.value.startsWith('blob:'))save('track',track.value);
   flute.src = track.value;
   updateMusicButton();
   flute.play().catch(updateMusicButton);
@@ -265,7 +265,8 @@ volume.oninput = () => {
   save('volume',volume.valueAsNumber);
 };
 function updateMusicButton(){
-  musicButton.querySelector('span').textContent = flute.paused ? '▶' : 'Ⅱ';
+  musicButton.querySelector('span').textContent='';
+  musicButton.classList.toggle('playing',!flute.paused);
   musicButton.title = (flute.paused ? say('Play ','चलाएँ ','बजाउनुहोस् ') : localText('Pause')+' ') + localText(track.selectedOptions[0].text);
   musicButton.setAttribute('aria-label', musicButton.title);
 }

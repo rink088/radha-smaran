@@ -1,4 +1,5 @@
 (()=>{
+  if(window.nativeApp)return;
   if(!('serviceWorker' in navigator) || location.protocol==='file:') return;
   const row=document.querySelector('.install-row');
   const promptButton=document.querySelector('#installNow');
@@ -30,7 +31,7 @@
     retry.hidden=!error;
   }
   async function setup(){
-    status('Preparing offline access…','Keep this page open while the app saves the prayers, artwork and music (about 26 MB).');
+    status('Preparing offline access…','Keep this page open while the app saves the prayers, artwork and music (about 33 MB).');
     try{
       const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
       const worker=registration.installing;

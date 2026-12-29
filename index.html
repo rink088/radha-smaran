@@ -34,7 +34,10 @@
 <link rel="stylesheet" href="sanctuary.css">
 <script defer src="sanctuary.js"></script>
 <script defer src="localize.js"></script>
-</head>
+<link rel="stylesheet" href="daily.css">
+<script defer src="gita.js"></script>
+<script defer src="daily.js"></script>
+<script defer src="transfer.js"></script></head>
 <body id="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lotus" viewBox="0 0 48 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 34Q10 21 24 3Q38 21 24 34ZM24 34Q6 32 8 10Q15 12 18 18M24 34Q42 32 40 10Q33 12 30 18M8 21L1 19Q6 39 24 34Q42 39 47 19L40 21"/></g></symbol></svg>
 <div id="welcome" lang="hi">
@@ -88,7 +91,11 @@
 </button>
 </section>
 
-<div class="below"><section id="wisdom">
+<section class="ritual" id="ritual">
+<div><div class="kicker" id="period"></div><strong id="ritualName"></strong></div>
+<div class="pathway"><button id="readStep"></button><button id="japStep"></button><button id="sitStep"></button></div>
+<button id="plan" data-open="routine"></button>
+</section><div class="below"><section id="wisdom">
 <div class="label">Daily Wisdom</div>
 <div class="verse"><button aria-label="Previous teaching">‹</button><div class="teaching" aria-live="polite" aria-atomic="true">
 <div class="wisdom-kind"></div><blockquote><span lang="hi"></span><span lang="en"></span></blockquote>
@@ -111,7 +118,12 @@
 <input id="pronunciation" maxlength="500" placeholder="Pronunciation (optional)" aria-label="Pronunciation">
 <button class="primary">Save &amp; begin</button><small id="customError">Saved in this browser.</small></form></details>
 </section>
-<section id="gita" class="panel"><div class="label">Bhagavad Gita · <span id="chapter"></span></div><h3 lang="sa"></h3><p></p><button id="moreVerse" class="write">Next verse →</button></section></section>
+<section id="gita" class="panel"><div class="reader">
+<div class="kicker" id="collection"></div><h2 id="bookTitle"></h2>
+<div class="pickers"><select id="ch"></select><select id="vs"></select></div>
+<article aria-live="polite"><h3 lang="sa" id="sanskrit"></h3><i id="iast" lang="sa-Latn"></i><p id="translation" lang="en"></p></article>
+<div class="pickers"><button id="prevSloka">‹</button><button id="keep"></button><button id="nextSloka">›</button></div>
+<div id="marks"></div><a id="credit" href="https://github.com/cancelei-org/anvaya-gita" rel="noopener" target="_blank"></a></div><div class="label">Bhagavad Gita · <span id="chapter"></span></div><h3 lang="sa"></h3><p></p><button id="moreVerse" class="write">Next verse →</button></section></section>
 <section hidden id="guruji"><a href="#bhakti">← Bhakti</a>
 <div class="label" id="lifeLabel" lang="hi">जीवन परिचय</div>
 <h2 id="lifeTitle" lang="hi">श्री हित प्रेमानंद गोविंद शरण जी महाराज</h2>
@@ -235,7 +247,7 @@
 <div class="monthNav"><button id="prevBs" aria-label="Previous month">‹</button>
 <div><strong id="bsTitle" lang="ne"></strong><span id="adRange"></span></div>
 <button id="nextBs" aria-label="Next month">›</button></div>
-<div id="week" class="dates" lang="ne"></div>
+<div class="dateKey"><strong id="bsKey"></strong><span id="adKey"></span></div><div id="week" class="dates" lang="ne"></div>
 <div id="bsGrid" class="dates"></div>
 <div class="legend"><span>◇ एकादशी</span><span>○ पूर्णिमा</span><span>● औँसी</span><span>✦ पर्व</span></div>
 <button id="bsToday">आज · Today</button>
@@ -262,6 +274,7 @@
 <a href="#journey">Change my goal →</a></section>
 <section id="journey" class="hub" hidden><h2>My Journey</h2>
 <div class="links"><button data-open="journal">My journal</button><button data-open="sharing">Share</button><a href="#reminders">Reminders</a><a href="#jap">My mala</a></div>
+<div class="extras"><button class="pill" id="plan2" data-open="routine"></button><button class="pill" id="transfer" data-open="vault"></button><button class="pill" id="recording" data-open="recordings"></button></div>
 <div class="panel"><div class="label">My practice</div>
 <p id="milestone"></p>
 <label>My name<input id="myName" maxlength="24" placeholder="Optional"></label>
@@ -287,10 +300,19 @@
 <p>Artwork, instrumental dhuns and bird ambience were created with AI.</p>
 <div><a href="about.html#credits">Copyright &amp; credits</a><a href="about.html#privacy">Privacy</a><a href="about.html#terms">Terms of use</a><a href="about.html#requests">Request a correction or removal</a></div>
 </div>
+<dialog id="routine" class="newbox"><button class="close" aria-label="Close">×</button><h2></h2>
+<form id="rForm"><div id="plans"></div><button class="primary" id="rSave"></button></form>
+<button class="pill" id="ics"></button><p id="rNote" role="status"></p></dialog>
+<dialog id="vault" class="newbox"><button class="close" aria-label="Close">×</button><h2></h2>
+<p id="scope"></p><input type="password" required id="pass" minlength="10" autocomplete="new-password">
+<button class="primary" id="exportVault"></button><button class="pill" id="importVault"></button>
+<input hidden type="file" id="backup" accept=".json,application/json"><p id="notice" role="status"></p></dialog>
+<dialog id="recordings" class="newbox"><button class="close" aria-label="Close">×</button><h2></h2><p id="ownNote"></p>
+<input type="file" id="localAudio" accept="audio/*"><button id="forget" class="pill"></button><p role="status" id="audioNote"></p></dialog>
 <dialog id="darshan" aria-labelledby="darshanTitle"><button class="close" aria-label="Close darshan">×</button>
 <div id="painting" role="img"></div>
 <div id="darshanTitle" class="label">Daily Darshan</div>
-<p id="offering"></p><button id="shareBlessing" class="write">Share blessing</button><span role="status" id="sent"></span>
+<button class="pill" id="card"></button><p id="offering"></p><button id="shareBlessing" class="write">Share blessing</button><span role="status" id="sent"></span>
 </dialog>
 <dialog id="installGuide" aria-labelledby="installTitle">
 <button class="close" aria-label="Close">×</button>

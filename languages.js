@@ -854,7 +854,7 @@ Ready offline|ऑफलाइन तैयार|अफलाइन तयार
 Ready offline. Your prayers, reflections, meditation, journal, artwork and all seven dhuns are available on this device.|प्रार्थना, विचार, ध्यान, डायरी, चित्र और सातों धुनें यहाँ ऑफलाइन उपलब्ध हैं।|प्रार्थना, विचार, ध्यान, डायरी, चित्र र सातै धुन यहाँ अफलाइन उपलब्ध छन्।
 Offline setup incomplete|ऑफलाइन तैयारी अधूरी|अफलाइन तयारी अधुरो
 Reconnect to the internet, check free space and retry the download.|इंटरनेट और खाली जगह जाँचकर फिर डाउनलोड करें।|इन्टरनेट र खाली ठाउँ जाँचेर पुनः डाउनलोड गर्नुहोस्।
-Keep this page open while the app saves the prayers, artwork and music (about 26 MB).|प्रार्थनाएँ, चित्र और संगीत सहेजते समय पृष्ठ खुला रखें (लगभग २६ एमबी)।|प्रार्थना, चित्र र सङ्गीत सेभ हुँदा पृष्ठ खुला राख्नुहोस् (करिब २६ एमबी)।
+Keep this page open while the app saves the prayers, artwork and music (about 33 MB).|प्रार्थनाएँ, चित्र और संगीत सहेजते समय पृष्ठ खुला रखें (लगभग ३३ एमबी)।|प्रार्थना, चित्र र सङ्गीत सेभ हुँदा पृष्ठ खुला राख्नुहोस् (करिब ३३ एमबी)।
 No selected dates in the next 365 days.|अगले ३६५ दिनों में चुनी गई तिथियाँ नहीं हैं।|आगामी ३६५ दिनमा छानिएका मिति छैनन्।
 ← Bhakti|← भक्ति|← भक्ति
 Daily repetitions|दैनिक जप|दैनिक जप
@@ -895,23 +895,24 @@ function gitaMeaning(i,english){
   ][i]);
 }
 function dailyPainting(day,blessings){
-  const i=day%7;
-  $('#offering').textContent=say(blessings[i],[
+  const cycle=day%365,i=cycle%23;
+  $('#offering').textContent=say(blessings[day%7],[
     'कृष्ण की बाँसुरी आपके दिन में शांति भर दे।','आज किसी चेहरे में श्रीराधा की करुणा दिखे।','विश्राम के क्षणों में यमुना के शांत तट याद आएँ।','राधा नाम का हर जप आपको प्रेम के और निकट लाए।','आज आनंद से किसी की सेवा करने का अवसर मिले।','राधाकृष्ण का प्रेम आपकी वाणी में कोमलता लाए।','आपका घर वृन्दावन की शांति से भर जाए।'
-  ][i],[
+  ][day%7],[
     'कृष्णको बाँसुरीले तपाईंको दिनमा शान्ति ल्याओस्।','आज कसैको मुहारमा श्रीराधाको करुणा देख्नुहोस्।','विश्राम चाहिँदा यमुनाको शान्त किनार सम्झनामा आओस्।','राधा नामको हरेक जपले तपाईंलाई प्रेमको नजिक ल्याओस्।','आज खुसीसाथ कसैको सेवा गर्ने अवसर मिलोस्।','राधाकृष्णको प्रेमले तपाईंको बोली कोमल बनाओस्।','तपाईंको घर वृन्दावनको शान्तिले भरियोस्।'
-  ][i]);
+  ][day%7]);
   const painting=$('#painting');
-  painting.setAttribute('aria-label',say('Radha and Krishna','राधा और कृष्ण','राधा र कृष्ण')+' · '+say(
+  painting.setAttribute('aria-label',i>=7?say('Radha and Krishna','राधा और कृष्ण','राधा र कृष्ण'):say('Radha and Krishna','राधा और कृष्ण','राधा र कृष्ण')+' · '+say(
     'blossoms|moonlit boat|flower swing|evening lamps|monsoon|lotus pond|flute by the Yamuna',
     'फूल|चाँदनी में नाव|फूलों का झूला|संध्या दीप|वर्षा|कमल सरोवर|यमुना किनारे बाँसुरी',
     'फूल|जूनको उज्यालोमा डुङ्गा|फूलको पिङ|साँझका दीप|वर्षा|कमल पोखरी|यमुना किनारको बाँसुरी').split('|')[i]);
-  painting.style.backgroundImage=i===6?'url(vrindavan.png)':'url(darshan.png)';
-  painting.style.backgroundSize=i===6?'cover':'300% 200%';
-  painting.style.backgroundPosition=i===6?'right center':(i%3*50)+'% '+(i<3?0:100)+'%';
+  painting.style.backgroundImage=i>=7?'url(garden.png)':i===6?'url(vrindavan.png)':'url(darshan.png)';
+  painting.style.backgroundSize=i>=7?'400% 400%':i===6?'cover':'300% 200%';
+  painting.style.backgroundPosition=i>=7?((i-7)%4*100/3)+'% '+(Math.floor((i-7)/4)*100/3)+'%':i===6?'right center':(i%3*50)+'% '+(i<3?0:100)+'%';
   const scene=$('.scene');
   scene.hidden=i===6;
   $('.hero img').hidden=i!==6;
+  scene.style.backgroundSize=painting.style.backgroundSize;
   scene.style.backgroundImage=painting.style.backgroundImage;
   scene.style.backgroundPosition=painting.style.backgroundPosition;
   scene.setAttribute('aria-label',painting.getAttribute('aria-label'));

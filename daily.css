@@ -1,0 +1,71 @@
+.ritual,.extras,.pathway,.pickers,#plans{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.ritual{margin:18px 0;padding:20px 28px;justify-content:space-between;border-radius:22px;background:linear-gradient(110deg,#133f3b,#275e55);color:#fff8e5;box-shadow:var(--card)}
+.ritual strong{font:600 30px var(--serif)}
+.kicker{font:600 12px var(--ui);color:var(--rose);text-transform:uppercase;letter-spacing:1px}
+.ritual .kicker,#plan{color:#f6d6a3}
+#plan{font-size:14px;padding:10px 0}
+.pathway button,.pill,.pickers button,.pickers select,.newbox input,.newbox select,#marks button{padding:11px 16px;border:1px solid var(--edge);color:var(--leaf);background:var(--surface);border-radius:32px;font:500 15px var(--ui);min-height:44px;max-width:100%}
+.pathway button{background:#ffffff10;border-color:#fff5;color:inherit}
+.pathway button:hover{background:#ffffff26}
+.extras{margin:16px auto}
+.reader{padding-bottom:32px;border-bottom:1px solid var(--edge);margin-bottom:32px}
+.reader h2,.newbox h2{font-size:clamp(30px,4vw,48px);margin:10px auto 18px}
+#sanskrit{white-space:pre-line;color:var(--rose);overflow-wrap:anywhere}
+#iast{white-space:pre-line;line-height:1.6;overflow-wrap:anywhere}
+#translation,#scope,.newbox p{color:var(--sub);font:16px/1.65 var(--ui)}
+#credit{display:block;font-size:13px;color:var(--sub);margin-top:18px}
+#marks button{margin:5px;padding:7px 11px;min-height:36px}
+#prevSloka,#nextSloka{font:24px/1 Georgia}
+.newbox{max-height:87dvh;overflow:auto;width:min(94%,620px)}
+#plans fieldset{flex:1;min-width:200px;border:1px solid var(--edge);border-radius:20px;padding:14px}
+#plans label{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:8px}
+#plans input,#plans select{width:57%;padding-inline:10px}
+.newbox .primary,.newbox .pill,#card{margin:16px auto 0;display:block}
+.newbox p{font-size:14px}
+#pass{width:100%}
+#painting{width:min(100%,50dvh,540px)}
+@media(max-width:780px){
+.ritual{display:grid;grid-template-columns:1fr auto;padding:15px;gap:12px}
+.pathway{grid-area:2/1/3/-1;gap:6px}
+.pathway button{flex:1;padding:7px 4px;font-size:12px}
+.ritual strong{font-size:25px}
+.extras{gap:6px}
+.extras button,.pickers select{font-size:13px;padding-inline:11px}
+#plans fieldset{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:no-preference){
+main>section:not([hidden]),#landing:not([hidden]),dialog[open]:not(#meditation){animation:arrive .35s ease-out}
+@keyframes arrive{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.pill,.pathway button,.pickers button{transition:transform .18s,background .2s}
+.pill:active,.pathway button:active,.pickers button:active{transform:scale(.96)}
+}
+.flute span{display:block;width:0;height:0;margin-left:3px;border:8px solid transparent;border-left:13px solid currentColor;border-right:none}
+.flute.playing span{width:13px;height:16px;border:0;border-inline:4px solid currentColor;margin:0}
+.dateKey{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0 10px;font:500 12px var(--ui)}
+.dateKey strong,.dateKey span{padding:5px 10px;border-radius:8px}
+.dateKey strong{color:var(--rose);background:#c55c7614}
+.dateKey span{background:#428d8115;color:var(--leaf)}
+#adRange,#chosenAd{color:var(--leaf);font-weight:500}
+#bsGrid button{height:54px;min-width:0;line-height:1.23}
+#bsGrid b{font-size:19px;font-weight:650;color:var(--rose)}
+#bsGrid [aria-pressed=true] b{color:white}
+#bsGrid .saturday b{text-decoration:underline;text-underline-offset:2px}
+#bsGrid span{font:500 12px var(--ui);color:var(--leaf);opacity:1;white-space:nowrap}
+#bsGrid [aria-pressed=true] span{color:white}
+#bsGrid button i{top:-1px;right:0}
+#week{margin:10px 0}
+@media(max-width:930px){
+.onPatro #music{position:relative;left:auto;bottom:auto;transform:none;margin:16px auto;z-index:1}
+.onPatro{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(max-width:580px){
+.dateKey{gap:4px;font-size:11px}
+.dateKey strong,.dateKey span{padding:5px 7px}
+#bsGrid button{height:48px}
+#bsGrid b{font-size:17px}
+#bsGrid span{font-size:10px}
+#bsTitle{font-size:20px}
+#adRange{font-size:12px}
+#bsGrid button i{font-size:9px;top:0}
+}
+@media(max-width:370px){#bsGrid span{font-size:9px}.dates{gap:1px}.dateKey{font-size:10px}}

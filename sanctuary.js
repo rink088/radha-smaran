@@ -59,7 +59,7 @@
     all('.goals').forEach(el=>{el.max=prefs.goal;el.value=n;el.setAttribute('aria-label','Daily repetitions')});
     $('#goalMessage').textContent=n>=prefs.goal?'Daily goal reached · राधे राधे':'Repetitions today across all practices';
     const days=Object.values(log).filter(v=>v>0).length;
-    $('#milestone').textContent=days?days+' days of practice · '+Object.values(log).filter(v=>v>=prefs.goal).length+' days at your current goal':'Your practice history begins with your next jap.';
+    $('#milestone').textContent=days?days+(uiLang==='en'&&days===1?' day of practice · ':' days of practice · ')+Object.values(log).filter(v=>v>=prefs.goal).length+' days at your current goal':'Your practice history begins with your next jap.';
     body.style.setProperty('--growth',.65+.35*Math.min(1,n/prefs.goal));
     const t=language[prefs.lang],h=Number(clockTime.format(new Date()).split(':')[0]),phase=h<5||h>=21?3:h<12?0:h<17?1:2;
     body.dataset.light=['dawn','day','evening','night'][phase];
@@ -140,8 +140,8 @@
   function gita(){
     const [number,text,meaning]=verses[verse];
     $('#chapter').textContent=number;
-    $('#gita h3').textContent=text;
-    $('#gita p').textContent=gitaMeaning(verse,meaning);
+    $('#gita>h3').textContent=text;
+    $('#gita>p').textContent=gitaMeaning(verse,meaning);
   }
   $('#moreVerse').onclick=()=>{verse=(verse+1)%verses.length;gita()};
   gita();
@@ -152,6 +152,7 @@
     const target=key==='guruji'?'guruji':['landing','bhakti','jap','patro','journey'][tab];
     for(const id of ['landing','bhakti','jap','patro','journey','guruji']) $('#'+id).hidden=id!==target;
     nav.forEach((a,i)=>{if(i===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    document.body.classList.toggle("onPatro",tab===3);
     if(tab===3){window.dispatchEvent(new Event('showPatro'));$('#reminders').open=key==='reminders'}
     if(tab===4||tab===2)choices();
     window.scrollTo({top:0,behavior:'instant'});

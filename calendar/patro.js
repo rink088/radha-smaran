@@ -169,6 +169,10 @@
     span.textContent=word;
     $('#week').append(span);
   }
+  const bsLabel=say('BS','वि.सं.','वि.सं.'),adLabel=say('AD','ई.','ई.सं.');
+  $('#bsKey').textContent=say('BS · Bikram Sambat','वि.सं. · विक्रम संवत','वि.सं. · विक्रम संवत्');
+  $('#adKey').textContent=say('AD · Gregorian','ई. · ग्रेगोरियन','ई.सं. · इस्वी संवत्');
+  const shortMonths=say('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec','जन फ़र मार्च अप्रै मई जून जुल अग सित अक्त नव दिस','जन फेब मार्च अप्र मे जुन जुल अग सेप अक्ट नोभ डिस').split(' ');
   function display(){
     const bs=miti(selected);
     if(!bs){
@@ -179,8 +183,8 @@
     document.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',String(city===b.dataset.city)));
     $('#prevBs').disabled=index===0;
     $('#nextBs').disabled=index===monthList.length-1;
-    $('#bsTitle').textContent=tr(month.name)+' '+digits(month.year);
-    $('#adRange').textContent=ad(month.start,{month:'short',year:'numeric'})+' – '+ad(month.start+month.length-1,{month:'short',year:'numeric'});
+    $('#bsTitle').textContent=tr(month.name)+' '+digits(month.year)+' '+bsLabel;
+    $('#adRange').textContent=ad(month.start,{month:'short',year:'numeric'})+' – '+ad(month.start+month.length-1,{month:'short',year:'numeric'})+' '+adLabel;
     const grid=$('#bsGrid');
     grid.replaceChildren();
     for(let i=0;i<month.length;i++){
@@ -192,8 +196,11 @@
       if(weekday(day)===6) button.classList.add('saturday');
       if(day===current) button.setAttribute('aria-current','date');
       button.setAttribute('aria-pressed',String(day===selected));
-      button.setAttribute('aria-label',digits(i+1)+' '+tr(month.name)+', '+iso(day)+', '+item.tithi);
-      button.innerHTML='<b>'+digits(i+1)+'</b><span>'+Number(iso(day).slice(-2))+'</span><i>'+marks+'</i>';
+      button.setAttribute('aria-label',bsLabel+' '+digits(i+1)+' '+tr(month.name)+' '+digits(month.year)+', '+adLabel+' '+iso(day)+', '+item.tithi);
+      const gregorian=new Date(day*DAY),d=gregorian.getUTCDate();
+      const sub=d+((i===0||d===1)?' '+shortMonths[gregorian.getUTCMonth()]:'');
+      button.innerHTML='<b>'+digits(i+1)+'</b><span>'+sub+'</span><i>'+marks+'</i>';
+      button.title=button.getAttribute('aria-label');
       button.onclick=()=>{
         selected=day;
         grid.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
@@ -207,8 +214,8 @@
   function details(){
     const data=panchang(selected),place=cities[city];
     $('#dailyPatro .label').textContent=selected===current?'आजको पञ्चाङ्ग':say('Daily Panchang','दैनिक पंचांग','दैनिक पञ्चाङ्ग');
-    $('#chosenBs').textContent=miti(selected).text+' · '+tr(weekdays[weekday(selected)]);
-    $('#chosenAd').textContent=ad(selected,{dateStyle:'medium'})+' · '+place.zone;
+    $('#chosenBs').textContent=miti(selected).text+' '+bsLabel+' · '+tr(weekdays[weekday(selected)]);
+    $('#chosenAd').textContent=ad(selected,{dateStyle:'medium'})+' '+adLabel+' · '+place.zone;
     const event=festivals[iso(selected)];
     $('#festival').textContent=event?'✦ '+event+say(' · Nepal',' · नेपाल'):'';
     $('#rise').textContent=data.rise;
