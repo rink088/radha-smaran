@@ -94,20 +94,20 @@
       };
     });
   }
-  let url;
+
   function mount(file,start){
-    if(url){
-      if(track.value===url){track.selectedIndex=0;track.onchange();flute.pause()}
+    if(localRecordingURL){
+      if(track.value==='local-recording'){track.selectedIndex=0;track.onchange();flute.pause()}
       for(const menu of [track,soundMenu])menu.querySelector('[data-recording]')?.remove();
-      URL.revokeObjectURL(url);url=null;
+      URL.revokeObjectURL(localRecordingURL);localRecordingURL=null;
     }
     forget.hidden=!file;
     if(!file)return;
-    url=URL.createObjectURL(file);
+    localRecordingURL=URL.createObjectURL(file);
     for(const menu of [track,soundMenu]){
-      const item=new Option(audioTitle,url);item.dataset.recording='1';menu.add(item);
+      const item=new Option(audioTitle,'local-recording');item.dataset.recording='1';menu.add(item);
     }
-    if(start){track.value=url;track.onchange()}
+    if(start){track.value='local-recording';track.onchange()}
   }
   // Keep the existing recording until the new one can actually play.
   async function checkAudio(file){

@@ -268,13 +268,30 @@ $('.river').onclick=async()=>{
 
 const flute = $('audio');
 const track = $('#track');
+// Menu values identify tracks. Only application-owned sources reach the player.
+let localRecordingURL=null;
+function audioSource(id){
+  switch(id){
+    case 'flute.mp3': return 'flute.mp3';
+    case 'dawn.mp3': return 'dawn.mp3';
+    case 'yamuna.mp3': return 'yamuna.mp3';
+    case 'lotus.mp3': return 'lotus.mp3';
+    case 'twilight.mp3': return 'twilight.mp3';
+    case 'radha.mp3': return 'radha.mp3';
+    case 'evening.mp3': return 'evening.mp3';
+    case 'local-recording': return localRecordingURL;
+    default: return null;
+  }
+}
 track.value = read('track','dawn.mp3');
 
 if(!track.value) track.selectedIndex = 0;
-flute.src = track.value;
+flute.src = audioSource(track.value)||'dawn.mp3';
 track.onchange = () => {
-  if(!track.value.startsWith('blob:'))save('track',track.value);
-  flute.src = track.value;
+  const source=audioSource(track.value);
+  if(!source){flute.pause();return}
+  if(source!==localRecordingURL)save('track',source);
+  flute.src=source;
   updateMusicButton();
   flute.play().catch(updateMusicButton);
 };

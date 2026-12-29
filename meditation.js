@@ -16,11 +16,12 @@ function selectMinutes(value){
 }
 lengthButtons.forEach(button=>button.onclick=()=>selectMinutes(+button.dataset.minutes));
 function sessionAudio(){
-  if(phase!=='running' || !soundMenu.value){
+  const source=audioSource(soundMenu.value);
+  if(phase!=='running' || !source){
     flute.pause();
     return;
   }
-  if(flute.getAttribute('src')!==soundMenu.value) flute.src=soundMenu.value;
+  if(flute.getAttribute('src')!==source) flute.src=source;
   flute.play().catch(error=>{
     if(error.name!=='AbortError' && phase==='running') statusLine.textContent='Audio unavailable. You can continue in silence.';
   });
@@ -75,8 +76,10 @@ meditation.addEventListener('close',()=>{
   clearInterval(ticker);
   phase='ready';
   flute.pause();
-  if(flute.getAttribute('src')!==track.value){
-    flute.src=track.value;
+  const source=audioSource(track.value);
+  if(!source)return;
+  if(flute.getAttribute('src')!==source){
+    flute.src=source;
     flute.currentTime=previous.time;
   }
   if(previous.playing) flute.play().catch(updateMusicButton);

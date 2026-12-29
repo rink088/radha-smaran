@@ -1,0 +1,11 @@
+{
+  "name": "radha-smaran",
+  "private": true,
+  "scripts": {
+    "test": "node .github/verify-calendar.cjs"
+  },
+  "dependencies": {
+    "astronomy-engine": "2.1.19",
+    "nepali-date-converter": "3.4.2"
+  }
+}
