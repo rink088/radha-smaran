@@ -34,8 +34,8 @@
     status('Preparing offline access…','Keep this page open while the app saves the prayers, artwork and music (about 33 MB).');
     try{
       const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
-      const worker=registration.installing;
-      if(worker && !registration.active){
+      const worker=registration.installing||registration.waiting;
+      if(worker){
         await new Promise((resolve,reject)=>{
           function check(){
             if(worker.state==='redundant') reject(new Error('Install failed'));

@@ -3,7 +3,10 @@
   const body=document.body;
   const nav=all('#navigation a');
   const prefs=read('profile',{goal:108,lang:'en',name:'',deity:'Radha Krishna',favourite:''});
-  const log=read('practiceDays',{});
+  let log=read('practiceDays',{});
+  window.addEventListener('storage',e=>{
+    if(e.key==='prema.practiceDays'){log=read('practiceDays',{});update()}
+  });
   const dateKey=()=>new Date().toLocaleDateString('sv-SE');
   const language={
     en:['Home','Bhakti','Jap','Patro','My Journey','Good morning','Good afternoon','Good evening','Peaceful night','Begin Jap','Meditate','May your day unfold in love and devotion.'],
@@ -82,6 +85,7 @@
     if(change===1||(change===-1&&totals.counts[id]>0)){
       totals.counts[id]=(totals.counts[id]||0)+change;
       save('perMantra',totals);
+      log=read('practiceDays',{});
       log[day]=Math.max(0,(log[day]||0)+change);
       save('practiceDays',log);
       if(change===1&&log[day]%108===0) navigator.vibrate?.(45);

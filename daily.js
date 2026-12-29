@@ -21,7 +21,7 @@ async function sendFile(blob,name,title){
   $('#prevSloka').setAttribute('aria-label',say('Previous verse','पिछला श्लोक','अघिल्लो श्लोक'));
   $('#nextSloka').setAttribute('aria-label',say('Next verse','अगला श्लोक','अर्को श्लोक'));
   scripture.forEach((_,i)=>ch.add(new Option(chapter+' '+(i+1),i)));
-  function show(n){
+  function show(n,persist=true){
     pos=(n+points.length)%points.length;
     const [c,v]=points[pos];
     ch.value=c;vs.replaceChildren();
@@ -35,14 +35,24 @@ async function sendFile(blob,name,title){
       const b=document.createElement('button');b.textContent=points[id].map(x=>x+1).join('.');
       b.onclick=()=>show(id);$('#marks').append(b);
     });
-    save('reading',pos);
+    if(persist)save('reading',pos);
   }
   show(pos);
   ch.onchange=()=>show(points.findIndex(([c])=>c===+ch.value));
   vs.onchange=()=>show(points.findIndex(([c,v])=>c===+ch.value&&v===+vs.value));
   $('#prevSloka').onclick=()=>show(pos-1);
   $('#nextSloka').onclick=()=>show(pos+1);
-  $('#keep').onclick=()=>{marks=marks.includes(pos)?marks.filter(i=>i!==pos):marks.concat(pos);save('marks',marks);show(pos)};
+  $('#keep').onclick=()=>{
+    const id=pos;
+    writePractice(()=>{
+      marks=read('marks',[]);
+      marks=marks.includes(id)?marks.filter(i=>i!==id):marks.concat(id);
+      save('marks',marks);show(pos);
+    });
+  };
+  window.addEventListener('storage',e=>{
+    if(e.key==='prema.marks'){marks=read('marks',[]);show(pos,false)}
+  });
   const periods=[say('Morning','प्रातः','बिहान'),say('Evening','संध्या','साँझ')];
   const plans=read('plans',[['06:30',108,5],['18:30',27,10]]);
   const planTitle=say('My sadhana','मेरी साधना','मेरो साधना');
@@ -84,14 +94,14 @@ async function sendFile(blob,name,title){
   };
   window.addEventListener('practice',e=>{
     if(target&&target.id===e.detail.id){
-      const n=Math.max(0,count+e.detail.change-target.start);
+      const n=Math.max(0,e.detail.previous+e.detail.change-target.start);
       remaining.textContent=n>=target.n?say('Complete · Radhe Radhe','पूर्ण · राधे राधे'):n+' / '+target.n;
     }
   });
   function clear(){target=null;remaining.textContent=''}
   $('#japa').addEventListener('close',clear);
   mantra.addEventListener('change',clear);
-  $('#reset').addEventListener('click',()=>{if(!count)clear()});
+  window.addEventListener('practiceReset',clear);
   $('#sitStep').onclick=()=>{$('.actions .meditate').click();selectMinutes(plans[which][2])};
   function storePlans(){
     if(!$('#rForm').reportValidity())return false;

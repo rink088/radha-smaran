@@ -17,7 +17,7 @@
   }
   function collect(){
     const data={journal:read('journal',[]),ownMantras:read('ownMantras',[]),marks:read('marks',[]),reading:read('reading',0),practiceDays:read('practiceDays',{})};
-    for(const [,id] of practices)data[id]=read(id,0);
+    for(const [,id] of [...practices.slice(0,47),...data.ownMantras])data[id]=read(id,0);
     return data;
   }
   const error=()=>notice.textContent=say('Unable to finish. Check the file, password and storage.','फ़ाइल, पासवर्ड और खाली जगह जाँचें।','फाइल, पासवर्ड र खाली ठाउँ जाँच्नुहोस्।');
@@ -36,34 +36,41 @@
   function validate(d){
     const valid=n=>Number.isSafeInteger(n)&&n>=0;
     const index=n=>valid(n)&&n<701;
+    if(!Array.isArray(d.journal)||!Array.isArray(d.ownMantras)||!Array.isArray(d.marks)||
+       !d.practiceDays||typeof d.practiceDays!=='object'||Array.isArray(d.practiceDays))throw Error();
     if(!d.journal.every(e=>typeof e.date==='string'&&typeof e.text==='string')||
        !d.ownMantras.every(r=>Array.isArray(r)&&r.length===5&&r.every(v=>typeof v==='string')&&/^own-\d+$/.test(r[1])&&r[0]==='My mantras')||
        !d.marks.every(index)||!index(d.reading)||!Object.entries(d.practiceDays).every(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&valid(v)))throw Error();
     const ids=[...practices.slice(0,47),...d.ownMantras].map(r=>r[1]);
+    if(new Set(ids).size!==ids.length)throw Error();
     const allowed=['journal','ownMantras','marks','reading','practiceDays',...ids];
     if(Object.keys(d).some(k=>!allowed.includes(k))||ids.some(id=>!valid(d[id])))throw Error();
   }
   input.onchange=async()=>{
     const file=input.files[0];if(!file)return;input.value='';
     try{
-      if(file.size>16000000)throw Error();
+      if(file.size>32000000)throw Error();
       const f=JSON.parse(await file.text());if(f.version!==1)throw Error();
+      if(typeof f.data!=='string'||typeof f.salt!=='string'||typeof f.iv!=='string'||decode(f.salt).length!==16||decode(f.iv).length!==12)throw Error();
       const data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(f.iv)},await key(decode(f.salt)),decode(f.data))));
       validate(data);
+      if(!$('#vault').open)return;
       if(!confirm(say('Replace local journal, practices, counts and bookmarks with this backup?','इस बैकअप से डायरी, साधना, गिनती और चिह्न बदलें?','यो ब्याकअपबाट डायरी, साधना, गन्ती र चिन्ह बदल्ने?')))return;
-      const pref=read('profile',null);
-      if(pref&&pref.favourite&&!Object.hasOwn(data,pref.favourite)){pref.favourite='';data.profile=pref}
-      data.perMantra={day:'',counts:{}};
-      const keys=new Set([...Object.keys(data),...own.map(r=>r[1])]);
-      const before=[...keys].map(k=>['prema.'+k,localStorage.getItem('prema.'+k)]);
-      try{
-        before.forEach(([k])=>localStorage.removeItem(k));
-        for(const [k,v] of Object.entries(data))if(!save(k,v))throw Error();
-      }catch(e){
-        before.forEach(([k])=>localStorage.removeItem(k));
-        before.forEach(([k,v])=>{if(v!==null)localStorage.setItem(k,v)});throw e;
-      }
-      location.reload();
+      await writePractice(()=>{
+        const pref=read('profile',null);
+        if(pref&&pref.favourite&&!Object.hasOwn(data,pref.favourite)){pref.favourite='';data.profile=pref}
+        data.perMantra={day:'',counts:{}};
+        const keys=new Set([...Object.keys(data),...read('ownMantras',[]).map(r=>r[1])]);
+        const before=[...keys].map(k=>['prema.'+k,localStorage.getItem('prema.'+k)]);
+        try{
+          before.forEach(([k])=>localStorage.removeItem(k));
+          for(const [k,v] of Object.entries(data))if(!save(k,v))throw Error();
+        }catch(e){
+          before.forEach(([k])=>localStorage.removeItem(k));
+          before.forEach(([k,v])=>{if(v!==null)localStorage.setItem(k,v)});throw e;
+        }
+        location.reload();
+      });
     }catch{error()}
   };
   const audioTitle=say('My recording','मेरी रिकॉर्डिंग','मेरो रेकर्डिङ');
@@ -102,11 +109,25 @@
     }
     if(start){track.value=url;track.onchange()}
   }
-  put().then(file=>mount(file,false)).catch(problem);
+  // Keep the existing recording until the new one can actually play.
+  async function checkAudio(file){
+    const probe=new Audio(),src=URL.createObjectURL(file);
+    try{
+      await new Promise((resolve,reject)=>{
+        const timeout=setTimeout(reject,15000);
+        probe.oncanplay=()=>{clearTimeout(timeout);resolve()};
+        probe.onerror=()=>{clearTimeout(timeout);reject()};
+        probe.preload='auto';probe.src=src;probe.load();
+      });
+    }finally{probe.removeAttribute('src');probe.load();URL.revokeObjectURL(src)}
+  }
+  pick.disabled=true;
+  put().then(file=>mount(file,false)).catch(problem).finally(()=>pick.disabled=false);
   pick.onchange=async()=>{
     const file=pick.files[0];pick.value='';if(!file)return;
-    if(file.size>40000000||!file.type.startsWith('audio/')||!flute.canPlayType(file.type))return problem();
-    try{await put(file);mount(file,true);text('#audioNote','Saved locally','यहीं सहेजा गया','यहीँ सेभ भयो')}catch{problem()}
+    if(!file.size||file.size>40000000||!file.type.startsWith('audio/')||!flute.canPlayType(file.type))return problem();
+    pick.disabled=forget.disabled=true;
+    try{await checkAudio(file);await put(file);mount(file,true);text('#audioNote','Saved locally','यहीं सहेजा गया','यहीँ सेभ भयो')}catch{problem()}finally{pick.disabled=forget.disabled=false}
   };
   forget.onclick=async()=>{try{await put(null);mount(null);$('#audioNote').textContent=''}catch{problem()}};
 })();

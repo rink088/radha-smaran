@@ -48,6 +48,10 @@ function save(key,value){
   try{localStorage.setItem('prema.'+key,JSON.stringify(value));return true}
   catch{return false}
 }
+// Serialize read-modify-write operations when more than one tab is open.
+function writePractice(fn){
+  return navigator.locks?navigator.locks.request('radha-smaran-practice',fn):fn();
+}
 const mantra = $('#mantra');
 const own = read('ownMantras',[]);
 practices.push(...own);
@@ -117,14 +121,26 @@ mantra.onchange=()=>{
 };
 function openPractice(id){
   mantra.value=id;
+  if(!mantra.value)mantra.value='count';
   mantra.onchange();
   $('#japa').showModal();
 }
 function setCount(value,trackDaily=true){
-  if(trackDaily) window.dispatchEvent(new CustomEvent('practice',{detail:{change:value-count,id:mantra.value}}));
-  count=value;
-  save(mantra.value,count);
-  displayCount();
+  const id=mantra.value,change=value-count;
+  return writePractice(()=>{
+    const previous=read(id,0);
+    const next=trackDaily?Math.max(0,previous+change):0;
+    if(!save(id,next)){
+      $('#hint').textContent=localText('Unable to save in this browser.');
+      return;
+    }
+    if(trackDaily)window.dispatchEvent(new CustomEvent('practice',{detail:{change:next-previous,id,previous}}));
+    if(mantra.value===id){
+      count=next;
+      displayCount();
+      if(!trackDaily)window.dispatchEvent(new Event('practiceReset'));
+    }
+  });
 }
 $('#count').onclick=()=>{
   setCount(count+1);
@@ -173,7 +189,7 @@ $('#customPractice').onsubmit=event=>{
   const name=$('#practiceName').value.trim();
   if(!phrase || !name) return;
   const row=['My mantras','own-'+Date.now(),name,phrase,$('#pronunciation').value.trim()];
-  if(!save('ownMantras',[...own,row])){
+  if(!save('ownMantras',[...read('ownMantras',[]),row])){
     $('#customError').textContent='Unable to save in this browser.';
     return;
   }
@@ -188,7 +204,11 @@ $('#customPractice').onsubmit=event=>{
   openPractice(row[1]);
 };
 showLibrary();
-const entries=read('journal',[]);
+let entries=read('journal',[]);
+window.addEventListener('storage',e=>{
+  if(e.key==='prema.journal'){entries=read('journal',[]);render()}
+  if(e.key==='prema.'+mantra.value){count=read(mantra.value,0);displayCount()}
+});
 function render(){
   $('#entries').replaceChildren();
   for(const entry of entries){
@@ -204,15 +224,22 @@ $('#journal form').onsubmit=event=>{
   event.preventDefault();
   const text=$('#journal textarea').value.trim();
   if(!text){$('#journal textarea').focus();return}
-  entries.unshift({text,date:new Date().toLocaleString()});
-  if(!save('journal',entries)){
-    entries.shift();
-    $('#status').textContent='Unable to save. Copy your reflection before leaving.';
-    return;
-  }
-  $('#journal textarea').value='';
-  $('#status').textContent='Saved in this browser.';
-  render();
+  const submit=$('#journal form button');
+  if(submit.disabled)return;
+  submit.disabled=true;
+  writePractice(()=>{
+    submit.disabled=false;
+    entries=read('journal',[]);
+    entries.unshift({text,date:new Date().toLocaleString()});
+    if(!save('journal',entries)){
+      entries.shift();
+      $('#status').textContent='Unable to save. Copy your reflection before leaving.';
+      return;
+    }
+    if($('#journal textarea').value.trim()===text)$('#journal textarea').value='';
+    $('#status').textContent='Saved in this browser.';
+    render();
+  });
 };
 let audio;
 $('.river').onclick=async()=>{

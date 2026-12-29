@@ -173,12 +173,15 @@
   $('#bsKey').textContent=say('BS · Bikram Sambat','वि.सं. · विक्रम संवत','वि.सं. · विक्रम संवत्');
   $('#adKey').textContent=say('AD · Gregorian','ई. · ग्रेगोरियन','ई.सं. · इस्वी संवत्');
   const shortMonths=say('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec','जन फ़र मार्च अप्रै मई जून जुल अग सित अक्त नव दिस','जन फेब मार्च अप्र मे जुन जुल अग सेप अक्ट नोभ डिस').split(' ');
+  const rangeMessage=document.createElement('p');
+  rangeMessage.hidden=true;
+  rangeMessage.textContent=say('Calendar available for BS 2000–2090.','कैलेंडर वि.सं. २०००–२०९० के लिए उपलब्ध है।','पात्रो वि.सं. २०००–२०९० का लागि उपलब्ध छ।');
+  $('#patro .patroBody').before(rangeMessage);
   function display(){
     const bs=miti(selected);
-    if(!bs){
-      $('#patro .patroBody').textContent='Calendar available for BS 2000–2090.';
-      return;
-    }
+    rangeMessage.hidden=!!bs;
+    $('#patro .patroBody').hidden=!bs;
+    if(!bs)return;
     const {month,index}=bs;
     document.querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-pressed',String(city===b.dataset.city)));
     $('#prevBs').disabled=index===0;
