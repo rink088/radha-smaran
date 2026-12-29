@@ -485,3 +485,31 @@ $('.grove').onclick=event=>{
   button.title=expanded?'Collapse illustrated clock':'Expand illustrated clock';
   button.setAttribute('aria-label',button.title);
 };
+
+const biographyButtons=document.querySelectorAll('.lifeLanguages button');
+function setBiography(language){
+  const hindi=language==='hi';
+  $('#lifeHindi').hidden=!hindi;
+  $('#lifeEnglish').hidden=hindi;
+  biographyButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.lang===language)));
+  for(const id of ['#lifeTitle','#lifeLabel','#lifeCaption']) $(id).lang=language;
+  $('#lifeTitle').textContent=hindi?'श्री हित प्रेमानंद गोविंद शरण जी महाराज':'Shri Premanand Ji Maharaj';
+  $('#lifeLabel').textContent=hindi?'जीवन परिचय':'A life of devotion';
+  $('#lifeCaption').textContent=hindi?'वृंदावन में अपने सद्गुरु श्री हित गौरांगी शरण जी महाराज (बाएँ) के साथ प्रेमानंद जी महाराज (दाएँ)।':'Guruji (right) with his teacher, Shri Hit Gaurangi Sharan Ji Maharaj (left), in Vrindavan.';
+}
+biographyButtons.forEach(button=>button.onclick=()=>{
+  setBiography(button.lang);
+  save('bioLanguage',button.lang);
+});
+setBiography(read('bioLanguage','hi'));
+const chapters=[...document.querySelectorAll('#lifeHindi details')];
+const allOpen=()=>chapters.every(chapter=>chapter.open);
+function labelChapters(){
+  $('#chapters').textContent=allOpen()?'सभी अध्याय बंद करें':'सभी अध्याय खोलें';
+}
+chapters.forEach(chapter=>chapter.addEventListener('toggle',labelChapters));
+$('#chapters').onclick=()=>{
+  const open=!allOpen();
+  chapters.forEach(chapter=>chapter.open=open);
+  labelChapters();
+};
