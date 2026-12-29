@@ -2,14 +2,14 @@ const $ = selector => document.querySelector(selector);
 let index, lastDay, midnightTimer;
 function showThought(step){
   index = (index + step + thoughts.length) % thoughts.length;
-  const [source,hindi,english,quoted] = thoughts[index];
-  $('.wisdom-kind').textContent = quoted ? 'वचन · Quotation' : 'भावार्थ · Reflection';
-  $('.attribution').textContent = quoted ? 'Shri Premanand Ji Maharaj' : 'Inspired by Shri Premanand Ji Maharaj';
-  $('.source').textContent = quoted ? 'Source ↗' : 'Related teaching ↗';
+  const [source,hindi,english] = thoughts[index];
+  $('.wisdom-kind').textContent = 'भावार्थ · Reflection';
+  $('.attribution').textContent = 'Inspired by Shri Premanand Ji Maharaj';
+  $('.source').textContent = 'Related teaching ↗';
   $('.today').hidden = index === lastDay % thoughts.length;
-  $('.teaching [lang="hi"]').textContent = quoted ? '“' + hindi + '”' : hindi;
+  $('.teaching [lang="hi"]').textContent = hindi;
   $('.teaching [lang="en"]').textContent = english;
-  $('.source').href = 'https://bhajanmarg.com/' + (quoted ? source : readings[source]);
+  $('.source').href = 'https://bhajanmarg.com/' + readings[source];
 }
 function refreshWisdom(){
   const now = new Date();

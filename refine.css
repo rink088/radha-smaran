@@ -150,3 +150,18 @@ footer{border-top:1px solid #e6cead}
  #lifeHindi summary{font-size:19px}
  .lifeLanguages{margin-bottom:24px}
 }
+
+.site-notes{background:#faf0e5;text-align:center;padding:24px 5% 32px}
+.site-notes p,.site-notes a{font:14px/1.6 var(--ui);margin:3px auto}
+.site-notes div,.policies .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:16px auto 0}
+.site-notes a{margin:0}
+.site-notes a,.policies main a{color:var(--rose);text-decoration:underline;text-underline-offset:4px}
+.policies main{width:min(740px,89%);margin:56px auto 80px}
+.policies h1{font-size:clamp(42px,7vw,76px);text-align:center;margin:22px auto}
+.policies main p{font:17px/1.75 var(--ui);overflow-wrap:anywhere}
+.policies section{margin:38px 0;border-top:1px solid #dabfa1;padding-top:20px}
+.policies h2{font-size:clamp(30px,5vw,42px);line-height:1.14}
+.policies h3{font:600 19px var(--ui);margin:26px 0 0}
+.policies .jump{justify-content:flex-start}
+.policies main .report{display:inline-block;background:var(--rose);color:white;padding:14px 20px;border-radius:28px;text-decoration:none}
+@media(max-width:500px){.policies header{font-size:13px}.policies main p{font-size:16px}}

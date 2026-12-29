@@ -1,5 +1,9 @@
-// Related readings for the reflections. Only rows flagged true are quotations.
+// Original bilingual reflections. Each source key points to a related Bhajan Marg reading.
 const readings = {
+  "episode1": "adhyatmik-prashn-aur-samadhaan-1/",
+  "episode2": "adhyatmik-prashn-aur-samadhaan-2/",
+  "episode3": "adhyatmik-prashn-aur-samadhaan-3/",
+  "episode4": "adhyatmik-prashn-aur-samadhaan-4/",
   "2": "en/devotion-and-love-without-any-desire-selfishness-and-fear/",
   "3": "en/how-to-practice-spirituality-in-married-life/",
   "10": "en/glory-of-chanting-the-holy-name-of-lord/",
@@ -38,7 +42,7 @@ const readings = {
   "155": "en/how-to-find-a-guru/"
 };
 const thoughts = [
-  ["adhyatmik-prashn-aur-samadhaan-1/", "आप “राधा-राधा” नाम जप से शुरुआत करें।", "Begin by chanting “Radha, Radha.”", true],
+  ["episode1", "राधा नाम के जप की शुरुआत एक सरल पुकार से हो सकती है। पहले दिन ही लंबी साधना का संकल्प लेना ज़रूरी नहीं।", "A first practice can be as simple as calling on Radha. There is no need to commit to a long session on the first day."],
   [13, "अर्जुन ने भी मन की चंचलता स्वीकार की।", "Even Arjuna acknowledged his restless mind."],
   [21, "एकाग्रता के लिए आकर्षण छोड़ने पड़ते हैं।", "Concentration asks us to leave some attractions aside."],
   [35, "झुंझलाहट में किसी जीव को चोट मत पहुँचाओ।", "Keep irritation from hurting a creature."],
@@ -108,7 +112,7 @@ const thoughts = [
   [56, "ऐसा क्या पाएँ कि माँगना शेष न रहे?", "What gift would leave nothing more to ask?"],
   [83, "समय की संपत्ति कहाँ लगा रहे हो?", "Where are you investing the wealth of time?"],
   [119, "किसी की कठोरता अपनी वाणी में मत उतारो।", "Keep another’s harshness out of your speech."],
-  ["adhyatmik-prashn-aur-samadhaan-2/", "अपना प्रयास और भगवान की कृपा।", "Our own effort and God’s grace.", true],
+  ["episode2", "वैराग्य की राह में अपनी आदतें सँवारने का प्रयत्न करें और भीतर के बदलाव के लिए प्रभु की कृपा माँगें।", "On the path of detachment, work on your habits and ask for grace as your heart changes."],
   [13, "हर विचार की कहानी आगे मत बढ़ाओ।", "Let a passing thought end without a sequel."],
   [23, "परिणाम पर पूरा अधिकार किसका है?", "Who has complete command of outcomes?"],
   [35, "घर किस-किस जीव के साथ बाँटते हो?", "Which living beings share your home?"],
@@ -139,7 +143,7 @@ const thoughts = [
   [53, "संत की सीख जीवन की दिशा बदल सकती है।", "A saint’s counsel can redirect a life."],
   [83, "सुविधा को साधना का अवसर बनाओ।", "Let ease create an opportunity for practice."],
   [119, "कटु अनुभव की पूरी समझ समय से आ सकती है।", "Understanding a painful experience may take time."],
-  ["adhyatmik-prashn-aur-samadhaan-2/", "अन्य युगों की तुलना में कलियुग में भक्ति सबसे सरल है।", "Of all the ages, Kali Yuga is the easiest in which to practise devotion.", true],
+  ["episode2", "कलियुग में भक्ति की सुगमता इस बात में है कि साधारण जन भी अपने रोज़ के जीवन में प्रभु का नाम ले सकते हैं।", "Devotion in Kali Yuga is accessible to ordinary people through the simple practice of remembering God by name in daily life."],
   [13, "जप में पुरानी बातें उभर सकती हैं।", "Old memories may surface during chanting."],
   [21, "लक्ष्य तक पहुँचने का साधन भी शुद्ध रखो।", "Keep the means to your goal honourable."],
   [35, "जीवों को दूर रखने के उपाय पहले सोचो।", "Consider prevention before pests arrive."],
@@ -240,7 +244,7 @@ const thoughts = [
   [56, "कुछ बनने की चाह के पीछे क्या है?", "What lies behind the urge to become somebody?"],
   [83, "आज जो अपना है क्या सदा रहेगा?", "Will what you call yours today always remain?"],
   [119, "दुख के समय अपने हृदय की रक्षा करो।", "Guard your heart in a painful moment."],
-  ["adhyatmik-prashn-aur-samadhaan-1/", "हाँ, भगवान तो एक ही हैं, और उनके अनंत रूप हैं।", "Yes, God is one, and His forms are infinite.", true],
+  ["episode1", "आराध्य के रूप अलग हो सकते हैं। अपनी पूजा में उसी एक परमात्मा को पहचानें जिनकी कोई और दूसरे रूप में आराधना करता है।", "In the form you worship, recognise the same divine presence that another devotee may approach in a different form."],
   [13, "मन तेज़ दौड़े तो नाम धीरे सुनो।", "When thoughts race, listen slowly to the name."],
   [23, "परिश्रम का फल हमेशा धन नहीं होता।", "Effort can bear fruit beyond wealth."],
   [35, "जिससे डरते हो वह भी डर सकता है।", "A creature you fear may be frightened too."],
@@ -271,7 +275,7 @@ const thoughts = [
   [53, "मंदिर की सेवा अनेक हाथों से होती है।", "Many hands sustain temple worship."],
   [83, "जीवन कितना शेष है, कौन जानता है?", "Who knows how much life remains?"],
   [119, "दूसरे के कर्म से अपना धर्म मत बदलो।", "Let another’s conduct leave your principles intact."],
-  ["adhyatmik-prashn-aur-samadhaan-3/", "निरंतर भगवान का स्मरण।", "Constant remembrance of God.", true],
+  ["episode3", "भक्ति की एक कठिन साधना है पूजा से उठने के बाद भी, अगले काम में लगते समय, प्रभु की याद बनाए रखना।", "One challenge of devotion is carrying the remembrance of God from a moment of prayer into the task that follows."],
   [13, "विचारों की भीड़ से साधना मत आँको।", "A crowded mind is a poor measure of practice."],
   [21, "आज की रुचि कल आदत बन सकती है।", "Today’s interest may become tomorrow’s habit."],
   [35, "दया जीव के आकार पर निर्भर नहीं।", "Compassion has no size threshold."],
@@ -341,7 +345,7 @@ const thoughts = [
   [56, "अपना परिचय प्रभु के संबंध से भी दो।", "Find identity in your relationship with God."],
   [85, "फ़ोन उठाने से पहले कारण पूछो।", "Ask why before picking up your phone."],
   [119, "विश्वास टूटने पर प्रभु से मन की बात कहो।", "When trust breaks, speak your heart to God."],
-  ["adhyatmik-prashn-aur-samadhaan-3/", "जब कोई सच्चे हृदय से “राधा राधा” बोलता है, तो मेरा हृदय आनंद से भर जाता है।", "When someone says “Radha, Radha” with a sincere heart, my heart fills with joy.", true],
+  ["episode3", "महाराज जी बताते हैं कि किसी के स्वर में राधा नाम के प्रति सच्चा प्रेम सुनकर उन्हें गहरी प्रसन्नता होती है।", "Maharaj Ji describes the joy he feels on hearing someone speak Radha’s name with genuine affection."],
   [13, "शांति आने तक जप क्यों टालें?", "Why postpone prayer until calm arrives?"],
   [23, "प्रारब्ध की चर्चा में पुरुषार्थ न भूले।", "Remember effort when discussing destiny."],
   [37, "वृद्धावस्था की प्रतीक्षा में आज मत खोओ।", "Do not lose today waiting for old age."],
@@ -372,7 +376,7 @@ const thoughts = [
   [56, "प्रार्थना में प्रभु से उन्हीं को माँगो।", "In prayer, ask God for God."],
   [83, "मनचाहा मिल जाए तब भी भजन जारी रखो।", "Continue worship after a wish comes true."],
   [119, "ठोकर खाकर भी भलाई की संभावना खुली रखो।", "Stay open to goodness after a setback."],
-  ["adhyatmik-prashn-aur-samadhaan-4/", "नाम जप निश्चिंत करता है, निर्भय करता है, निशोक करता है।", "Chanting the divine name frees us from worry, fear and sorrow.", true],
+  ["episode4", "चिंता, डर या शोक के क्षणों में नाम जप मन को बार-बार प्रभु के आश्रय की ओर लौटा सकता है।", "In moments of worry, fear or grief, repeating the divine name can help the heart return to a sense of shelter in God."],
   [13, "चिंता की जगह प्रभु का चिंतन चुनो।", "Turn anxious reflection toward God."],
   [23, "पहले तय करो कि सफलता किसे कहते हो।", "First decide what success means."],
   [35, "सफाई करते समय भी जीवन का ध्यान रखो।", "Notice living creatures as you clean."],
