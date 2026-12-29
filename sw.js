@@ -1,6 +1,6 @@
 // Bump the cache version when releasing updated site files.
 const prefix='radha-smaran-offline-';
-const version=prefix+'9';
+const version=prefix+'10';
 const files=[
   'gita.js','daily.js','daily.css','transfer.js','garden.png',
   'languages.js','nepali.js','prayer-notes.js','biography.js','localize.js','darshan.png','policies.js',
@@ -28,6 +28,8 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
   await self.clients.claim();
 })()));
 self.addEventListener('message',e=>{
+  if(e.origin!==self.location.origin)return;
+  if(!e.source || e.source.type!=='window' || !e.source.url.startsWith(self.registration.scope))return;
   if(e.data==='verify' && e.ports[0]) e.waitUntil(prepare().then(()=>e.ports[0].postMessage(true),()=>e.ports[0].postMessage(false)));
 });
 async function serve(request,url){
